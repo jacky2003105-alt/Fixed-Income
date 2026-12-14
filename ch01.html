@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 1 章 Excel 上機基本功｜固定收益證券 Excel 上機實作</title>
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('notes:theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=ffd5af7f">
+<link rel="stylesheet" href="assets/ifrs.css?v=4b0d119d"><script>window.SHEETS={"ch01-count": {"id": "ch01-count", "title": "COUNTIFS：按季、按類型數案件（代替樞紐分析表）", "rows": 23, "cols": 8, "cells": {"A1": "FAILDATE（文字）", "B1": "RESTYPE", "C1": "季", "A2": "1/11/1980", "A3": "2/1/1980", "A4": "2/12/1980", "A5": "2/16/1980", "A6": "3/1/1980", "A7": "4/28/1980", "A8": "5/1/1980", "A9": "5/1/1980", "A10": "5/1/1980", "A11": "6/4/1980", "A12": "6/4/1980", "A13": "6/28/1980", "A14": "7/1/1980", "A15": "8/1/1980", "A16": "8/8/1980", "A17": "9/1/1980", "A18": "9/12/1980", "A19": "10/11/1980", "A20": "10/14/1980", "A21": "11/1/1980", "A22": "11/21/1980", "A23": "12/31/1980", "B2": "FAILURE", "B3": "ASSISTANCE", "B4": "FAILURE", "B5": "FAILURE", "B6": "ASSISTANCE", "B7": "ASSISTANCE", "B8": "ASSISTANCE", "B9": "ASSISTANCE", "B10": "ASSISTANCE", "B11": "FAILURE", "B12": "ASSISTANCE", "B13": "FAILURE", "B14": "ASSISTANCE", "B15": "ASSISTANCE", "B16": "FAILURE", "B17": "ASSISTANCE", "B18": "FAILURE", "B19": "FAILURE", "B20": "ASSISTANCE", "B21": "ASSISTANCE", "B22": "FAILURE", "B23": "FAILURE", "E1": "季", "F1": "FAILURE", "G1": "ASSISTANCE", "H1": "合計", "E2": 1, "E3": 2, "E4": 3, "E5": 4, "E6": "全年"}, "targets": {"C2": "=ROUNDUP(VALUE(LEFT(A2,FIND(\"/\",A2)-1))/3,0)", "F2": "=COUNTIFS($C$2:$C$23,$E2,$B$2:$B$23,F$1)", "H2": "=F2+G2", "F6": "=SUM(F2:F5)", "G6": "=SUM(G2:G5)", "H6": "=SUM(H2:H5)", "C3": "=ROUNDUP(VALUE(LEFT(A3,FIND(\"/\",A3)-1))/3,0)", "C4": "=ROUNDUP(VALUE(LEFT(A4,FIND(\"/\",A4)-1))/3,0)", "C5": "=ROUNDUP(VALUE(LEFT(A5,FIND(\"/\",A5)-1))/3,0)", "C6": "=ROUNDUP(VALUE(LEFT(A6,FIND(\"/\",A6)-1))/3,0)", "C7": "=ROUNDUP(VALUE(LEFT(A7,FIND(\"/\",A7)-1))/3,0)", "C8": "=ROUNDUP(VALUE(LEFT(A8,FIND(\"/\",A8)-1))/3,0)", "C9": "=ROUNDUP(VALUE(LEFT(A9,FIND(\"/\",A9)-1))/3,0)", "C10": "=ROUNDUP(VALUE(LEFT(A10,FIND(\"/\",A10)-1))/3,0)", "C11": "=ROUNDUP(VALUE(LEFT(A11,FIND(\"/\",A11)-1))/3,0)", "C12": "=ROUNDUP(VALUE(LEFT(A12,FIND(\"/\",A12)-1))/3,0)", "C13": "=ROUNDUP(VALUE(LEFT(A13,FIND(\"/\",A13)-1))/3,0)", "C14": "=ROUNDUP(VALUE(LEFT(A14,FIND(\"/\",A14)-1))/3,0)", "C15": "=ROUNDUP(VALUE(LEFT(A15,FIND(\"/\",A15)-1))/3,0)", "C16": "=ROUNDUP(VALUE(LEFT(A16,FIND(\"/\",A16)-1))/3,0)", "C17": "=ROUNDUP(VALUE(LEFT(A17,FIND(\"/\",A17)-1))/3,0)", "C18": "=ROUNDUP(VALUE(LEFT(A18,FIND(\"/\",A18)-1))/3,0)", "C19": "=ROUNDUP(VALUE(LEFT(A19,FIND(\"/\",A19)-1))/3,0)", "C20": "=ROUNDUP(VALUE(LEFT(A20,FIND(\"/\",A20)-1))/3,0)", "C21": "=ROUNDUP(VALUE(LEFT(A21,FIND(\"/\",A21)-1))/3,0)", "C22": "=ROUNDUP(VALUE(LEFT(A22,FIND(\"/\",A22)-1))/3,0)", "C23": "=ROUNDUP(VALUE(LEFT(A23,FIND(\"/\",A23)-1))/3,0)", "G2": "=COUNTIFS($C$2:$C$23,$E2,$B$2:$B$23,G$1)", "F3": "=COUNTIFS($C$2:$C$23,$E3,$B$2:$B$23,F$1)", "G3": "=COUNTIFS($C$2:$C$23,$E3,$B$2:$B$23,G$1)", "F4": "=COUNTIFS($C$2:$C$23,$E4,$B$2:$B$23,F$1)", "G4": "=COUNTIFS($C$2:$C$23,$E4,$B$2:$B$23,G$1)", "F5": "=COUNTIFS($C$2:$C$23,$E5,$B$2:$B$23,F$1)", "G5": "=COUNTIFS($C$2:$C$23,$E5,$B$2:$B$23,G$1)", "H3": "=F3+G3", "H4": "=F4+G4", "H5": "=F5+G5"}, "style": {"A1:C1": "head", "E1:H1": "head", "E6": "bold"}, "widths": {"A": 110, "B": 110, "C": 60, "D": 20, "E": 60, "F": 90, "G": 110, "H": 70}, "hints": {"C2": "把上一個練習的兩步合在一格：月份 ÷ 3 無條件進位。", "F2": "COUNTIFS(範圍1,條件1,範圍2,條件2)：兩個條件都符合才算。$E2 鎖欄、F$1 鎖列，一格公式就能往右、往下填滿整張表。"}, "xlsx": "xlsx/ch01-count.xlsx"}, "ch01-dates": {"id": "ch01-dates", "title": "日期就是數字：天數、星期幾、往回推付息日", "rows": 22, "cols": 4, "cells": {"A1": "交割日 settlement", "B1": "=DATE(2026,10,2)", "A2": "到期日 maturity", "B2": "=DATE(2031,9,30)", "A3": "剩餘天數", "A4": "剩餘年數（天數 ÷ 365）", "A5": "交割日是星期幾（1＝週日…7＝週六）", "A6": "交割日是星期五嗎？", "A8": "期次 k", "B8": "到期日往回推 6k 個月（月底）", "C8": "EDATE 的結果（不保留月底）", "A9": 0, "A10": 1, "A11": 2, "A12": 3, "A13": 4, "A14": 5, "A15": 6, "A16": 7, "A17": 8, "A18": 9, "A19": 10, "A20": "下次付息日 COUPNCD", "A21": "上次付息日 COUPPCD", "A22": "交割日後還有幾次付息 COUPNUM"}, "targets": {"B3": "=B2-B1", "B4": "=B3/365", "B5": "=WEEKDAY(B1,1)", "B6": "=IF(WEEKDAY(B1,1)=6,\"是\",\"否\")", "B9": "=EOMONTH($B$2,-6*A9)", "C9": "=EDATE($B$2,-6*A9)", "B20": "=COUPNCD(B1,B2,2,1)", "B21": "=COUPPCD(B1,B2,2,1)", "B22": "=COUPNUM(B1,B2,2,1)", "B10": "=EOMONTH($B$2,-6*A10)", "B11": "=EOMONTH($B$2,-6*A11)", "B12": "=EOMONTH($B$2,-6*A12)", "B13": "=EOMONTH($B$2,-6*A13)", "B14": "=EOMONTH($B$2,-6*A14)", "B15": "=EOMONTH($B$2,-6*A15)", "B16": "=EOMONTH($B$2,-6*A16)", "B17": "=EOMONTH($B$2,-6*A17)", "B18": "=EOMONTH($B$2,-6*A18)", "B19": "=EOMONTH($B$2,-6*A19)", "C10": "=EDATE($B$2,-6*A10)", "C11": "=EDATE($B$2,-6*A11)", "C12": "=EDATE($B$2,-6*A12)", "C13": "=EDATE($B$2,-6*A13)", "C14": "=EDATE($B$2,-6*A14)", "C15": "=EDATE($B$2,-6*A15)", "C16": "=EDATE($B$2,-6*A16)", "C17": "=EDATE($B$2,-6*A17)", "C18": "=EDATE($B$2,-6*A18)", "C19": "=EDATE($B$2,-6*A19)"}, "fmt": {"B1:B2": "yyyy/mm/dd", "B3": "0", "B4": "0.0000", "B9:C19": "yyyy/mm/dd", "B20:B21": "yyyy/mm/dd", "B22": "0"}, "style": {"A8:C8": "head", "A20:A22": "bold"}, "widths": {"A": 250, "B": 120, "C": 150, "D": 120}, "hints": {"B3": "兩個日期直接相減就是天數。", "B5": "WEEKDAY(日期,1)：週日＝1、週一＝2、…、週五＝6、週六＝7。", "B6": "IF(條件,成立時,不成立時)；文字要加雙引號。", "B9": "到期日 9/30 是月底，往回推的付息日也要是月底（3/31、9/30）：EOMONTH(日期,月數) 回傳那個月的最後一天。", "C9": "EDATE(日期,月數) 只是把月份加減，日期維持 30 號：9/30 往回 6 個月變 3/30，不是美債真正的付息日 3/31。", "B20": "COUPNCD(交割日,到期日,每年付息次數,basis)；basis 用 1（實際天數）。"}, "xlsx": "xlsx/ch01-dates.xlsx"}, "ch01-goal": {"id": "ch01-goal", "title": "目標搜尋：反推讓 100 元 5 年後變 120 元的年利率", "rows": 6, "cols": 3, "cells": {"A1": "今天投入", "B1": 100, "A2": "5 年後拿回", "B2": 120, "A3": "年報酬率 r（先輸入猜測值 5%，再用目標搜尋）", "A4": "用 r 算回 5 年後的金額", "A5": "同一題用 RATE 直接算", "C3": "← 變數儲存格", "C4": "← 目標儲存格（目標值 120）"}, "targets": {"B3": "=RATE(5,0,-B1,B2)", "B4": "=B1*(1+B3)^5", "B5": "=RATE(5,0,-B1,B2)"}, "fmt": {"B3": "0.0000%", "B4": "0.0000", "B5": "0.0000%"}, "style": {"A1:A5": "bold"}, "widths": {"A": 300, "B": 120, "C": 260}, "hints": {"B3": "先輸入 5%，B4 寫好公式後按「目標搜尋」：目標儲存格 B4、目標值 120、變數儲存格 B3。也可以直接輸入 =RATE(5,0,-B1,B2)。", "B4": "終值＝本金 × (1＋r)^年數。", "B5": "RATE(期數,每期付款,現值,終值)：現值與終值方向相反，所以現值放負號。"}, "tol": 1e-06, "xlsx": "xlsx/ch01-goal.xlsx"}, "ch01-text": {"id": "ch01-text", "title": "文字日期整理：從 \"6/28/1980\" 拆出年、月、年月、季", "rows": 13, "cols": 6, "cells": {"A1": "FAILDATE（文字）", "B1": "RESTYPE", "C1": "年", "D1": "月", "E1": "年月", "F1": "季", "A2": "1/11/1980", "A3": "2/1/1980", "A4": "2/12/1980", "A5": "2/16/1980", "A6": "3/1/1980", "A7": "4/28/1980", "A8": "5/1/1980", "A9": "5/1/1980", "A10": "5/1/1980", "A11": "6/4/1980", "A12": "6/4/1980", "A13": "6/28/1980", "B2": "FAILURE", "B3": "ASSISTANCE", "B4": "FAILURE", "B5": "FAILURE", "B6": "ASSISTANCE", "B7": "ASSISTANCE", "B8": "ASSISTANCE", "B9": "ASSISTANCE", "B10": "ASSISTANCE", "B11": "FAILURE", "B12": "ASSISTANCE", "B13": "FAILURE"}, "targets": {"C2": "=VALUE(RIGHT(A2,4))", "D2": "=VALUE(LEFT(A2,FIND(\"/\",A2)-1))", "E2": "=TEXT(DATE(C2,D2,1),\"yyyy/mm\")", "F2": "=ROUNDUP(D2/3,0)", "C3": "=VALUE(RIGHT(A3,4))", "C4": "=VALUE(RIGHT(A4,4))", "C5": "=VALUE(RIGHT(A5,4))", "C6": "=VALUE(RIGHT(A6,4))", "C7": "=VALUE(RIGHT(A7,4))", "C8": "=VALUE(RIGHT(A8,4))", "C9": "=VALUE(RIGHT(A9,4))", "C10": "=VALUE(RIGHT(A10,4))", "C11": "=VALUE(RIGHT(A11,4))", "C12": "=VALUE(RIGHT(A12,4))", "C13": "=VALUE(RIGHT(A13,4))", "D3": "=VALUE(LEFT(A3,FIND(\"/\",A3)-1))", "D4": "=VALUE(LEFT(A4,FIND(\"/\",A4)-1))", "D5": "=VALUE(LEFT(A5,FIND(\"/\",A5)-1))", "D6": "=VALUE(LEFT(A6,FIND(\"/\",A6)-1))", "D7": "=VALUE(LEFT(A7,FIND(\"/\",A7)-1))", "D8": "=VALUE(LEFT(A8,FIND(\"/\",A8)-1))", "D9": "=VALUE(LEFT(A9,FIND(\"/\",A9)-1))", "D10": "=VALUE(LEFT(A10,FIND(\"/\",A10)-1))", "D11": "=VALUE(LEFT(A11,FIND(\"/\",A11)-1))", "D12": "=VALUE(LEFT(A12,FIND(\"/\",A12)-1))", "D13": "=VALUE(LEFT(A13,FIND(\"/\",A13)-1))", "E3": "=TEXT(DATE(C3,D3,1),\"yyyy/mm\")", "E4": "=TEXT(DATE(C4,D4,1),\"yyyy/mm\")", "E5": "=TEXT(DATE(C5,D5,1),\"yyyy/mm\")", "E6": "=TEXT(DATE(C6,D6,1),\"yyyy/mm\")", "E7": "=TEXT(DATE(C7,D7,1),\"yyyy/mm\")", "E8": "=TEXT(DATE(C8,D8,1),\"yyyy/mm\")", "E9": "=TEXT(DATE(C9,D9,1),\"yyyy/mm\")", "E10": "=TEXT(DATE(C10,D10,1),\"yyyy/mm\")", "E11": "=TEXT(DATE(C11,D11,1),\"yyyy/mm\")", "E12": "=TEXT(DATE(C12,D12,1),\"yyyy/mm\")", "E13": "=TEXT(DATE(C13,D13,1),\"yyyy/mm\")", "F3": "=ROUNDUP(D3/3,0)", "F4": "=ROUNDUP(D4/3,0)", "F5": "=ROUNDUP(D5/3,0)", "F6": "=ROUNDUP(D6/3,0)", "F7": "=ROUNDUP(D7/3,0)", "F8": "=ROUNDUP(D8/3,0)", "F9": "=ROUNDUP(D9/3,0)", "F10": "=ROUNDUP(D10/3,0)", "F11": "=ROUNDUP(D11/3,0)", "F12": "=ROUNDUP(D12/3,0)", "F13": "=ROUNDUP(D13/3,0)"}, "style": {"A1:F1": "head"}, "widths": {"A": 110, "B": 110, "C": 70, "D": 70, "E": 90, "F": 60}, "hints": {"C2": "RIGHT(文字,4) 取最右邊 4 個字（年份），VALUE 把文字 \"1980\" 變成數字 1980。", "D2": "FIND(\"/\",A2) 找第一個斜線在第幾個字；LEFT 取斜線前面的字就是月份。", "E2": "DATE(年,月,1) 做出那個月的第一天，TEXT(日期,\"yyyy/mm\") 轉成 1980/01 這種文字。", "F2": "季＝月份 ÷ 3 無條件進位：1～3 月→1、4～6 月→2。比 IF 一層一層判斷簡單。"}, "xlsx": "xlsx/ch01-text.xlsx"}};</script><script defer src="assets/sheet.js?v=240b42da"></script><script defer src="assets/ifrs.js?v=49544fe9"></script>
+</head><body data-page="ch01" data-mode="course" data-course="fixedincome" data-key="fixedincome">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="topbar"><a class="brand" href="index.html" aria-label="固定收益證券 Excel 上機實作｜課程筆記首頁"><span>固定收益證券 Excel 上機實作</span><span class="sub">｜課程筆記</span></a>
+<div class="pickers"><label for="unitSelect">選擇單元</label><select id="unitSelect" aria-label="選擇單元"><option value="index.html">首頁：課程介紹與使用說明</option><option value="exam.html">工具：測驗模式</option><option value="notes.html">工具：我的重點與筆記</option><option value="ch01.html" selected>第 1 章　Excel 上機基本功</option><option value="ch02.html">第 2 章　貨幣時間價值與財務函數</option><option value="ch03.html">第 3 章　付息日、應計利息、淨價與全價</option><option value="ch04.html">第 4 章　債券定價與到期殖利率</option><option value="ch05.html">第 5 章　公債標售與新券票面利率</option><option value="ch06.html">第 6 章　附買回（Repo）與養券 Carry</option><option value="ch07.html">第 7 章　債券報酬率拆解：本金、票息與利息再投資</option><option value="ch08.html">第 8 章　存續期間：Macaulay、Modified、Dollar Duration 與 DV01</option><option value="ch09.html">第 9 章　凸性與價格變動的估計</option><option value="ch10.html">第 10 章　殖利率曲線：折現因子、即期利率與遠期利率</option><option value="ch11.html">第 11 章　免疫策略與債券投資組合</option><option value="ch12.html">第 12 章　凸性加碼與殖利率曲線交易</option><option value="ch13.html">第 13 章　上機考總複習：函數速查與模擬題</option></select></div></header>
+<main class="wrap" id="main"><nav class="crumbs" aria-label="目前位置"><a href="index.html">首頁</a><span class="sep">›</span><span>課程筆記</span><span class="sep">›</span><span>第 1 章</span></nav><header class="ch-head"><p class=eyebrow>第 1 章</p><h1>Excel 上機基本功</h1><p class="ch-meta"><span>7 節</span><span>4 個 Excel 練習</span><span>4 題練習</span><span>閱讀約 13 分鐘</span></p><details class="ch-toc"><summary>本章目錄（7 節）</summary><ol><li><a href="#s1-1"><span>1.1</span>考場作答的四個習慣</a></li><li><a href="#s1-2"><span>1.2</span>相對參照、絕對參照與向下填滿</a></li><li><a href="#s1-3"><span>1.3</span>日期就是數字</a></li><li><a href="#s1-4"><span>1.4</span>文字日期：拆出年、月、季</a></li><li><a href="#s1-5"><span>1.5</span>條件計數：COUNTIFS</a></li><li><a href="#s1-6"><span>1.6</span>模擬分析三工具：目標搜尋、規劃求解、運算列表</a></li><li><a href="#s1-7"><span>1.7</span>練習題</a></li></ol></details></header>
+<p class="pdf-dl"><a href="pdf/第01章_Excel 上機基本功.pdf" download>下載本單元 PDF</a></p><div class="ch-intro"><p>上機考要從空白工作表開始，把題目給的資料打進去，一格一格算到答案。這一章先把後面每一章都會用到的 Excel 基本功練熟：參照與 <code>$</code>、向下填滿、日期、文字處理、條件計數，以及三個「模擬分析」工具（目標搜尋、規劃求解、運算列表）在 Windows 與 Mac 的位置。</p></div><section class="sec" id="s1-1" data-label="1.1 考場作答的四個習慣"><h2><span class="num">1.1</span>考場作答的四個習慣</h2>
+<ol>
+<li><strong>輸入區和計算區分開</strong>：題目給的數字（票面利率、到期日、價格、<span class="gl" tabindex="0" role="button" data-g="到期殖利率">殖利率</span>）放在左上角一塊，每個數字旁邊寫標籤。後面的公式都<strong>參照</strong>這些格子，不要再手打一次數字。題目如果改一個數字，整張表會自動重算，也比較不會打錯。</li>
+<li><strong>一格只做一步</strong>：例如先算「本期天數」、再算「已過天數」、最後算「<span class="gl" tabindex="0" role="button" data-g="應計利息">應計利息</span>」。一格塞太多東西，算錯時找不到錯在哪。</li>
+<li><strong>百分比照 Excel 的方式輸入</strong>：票面利率 1.75% 可以打 <code>1.75%</code> 或 <code>0.0175</code>，兩者在 Excel 裡是同一個數字。<strong>不要打 1.75</strong>，否則公式會差 100 倍。</li>
+<li><strong>不要先四捨五入</strong>：中間結果保留全部小數，只用「儲存格格式」控制顯示幾位。考題問「算到小數第四位」時，最後一格再用 <code>ROUND(數字,4)</code> 或格式設定。</li>
+</ol>
+<div class="box warn">
+<div class="bh"><span class="tag">易錯提醒</span><span class="bt">最常見的失分</span></div>
+<ul>
+<li>把殖利率打成 <code>5.0115</code>（應該是 <code>5.0115%</code>）。</li>
+<li>公式裡直接寫 <code>100*0.05/2</code>，題目換了票面利率卻忘了改。</li>
+<li>用計算機算好再把結果打進格子：監考看的是公式，閱卷時也看不出你怎麼算的。</li>
+</ul>
+</div>
+<p class="plain">即：數字只打一次，其他全部用參照；一格一步；百分比要打 % 或小數。</p></section><section class="sec" id="s1-2" data-label="1.2 相對參照、絕對參照與向下填滿"><h2><span class="num">1.2</span>相對參照、絕對參照與向下填滿</h2>
+<p>公式寫在一格、再往下填滿時，裡面的儲存格位址會跟著移動，這叫<strong>相對參照</strong>。加上 <code>$</code> 就鎖住不動，叫<strong>絕對參照</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>寫法</th>
+<th>往下填滿</th>
+<th>往右填滿</th>
+<th>什麼時候用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>C4</code></td>
+<td>變 C5、C6…</td>
+<td>變 D4、E4…</td>
+<td>每一列各自的資料（第 k 期的時間、現金流）</td>
+</tr>
+<tr>
+<td><code>$C$4</code></td>
+<td>不變</td>
+<td>不變</td>
+<td>整張表共用的參數（殖利率、票面利率、交割日）</td>
+</tr>
+<tr>
+<td><code>C$4</code></td>
+<td>不變</td>
+<td>變 D4…</td>
+<td>表頭在第 4 列的二維表</td>
+</tr>
+<tr>
+<td><code>$C4</code></td>
+<td>變 C5…</td>
+<td>不變</td>
+<td>表頭在 C 欄的二維表</td>
+</tr>
+</tbody>
+</table></div>
+<p>債券的現金流表幾乎都是這樣寫：每一列的期次、時間用相對參照，殖利率、票面利率、每年付息次數用 <code>$</code> 鎖住。例如<span class="gl" tabindex="0" role="button" data-g="折現因子">折現因子</span> <code>=(1+$C$4/$C$5)^(-H4*$C$5)</code>：<code>H4</code> 是這一列的時間（年），往下填滿會變成 <code>H5</code>、<code>H6</code>；<code>$C$4</code> 是殖利率，固定不動。</p>
+<div class="box menu">
+<div class="bh"><span class="tag">選單在哪裡（Windows／Mac）</span><span class="bt">參照與填滿的快速鍵</span></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>動作</th>
+<th>Windows</th>
+<th>Mac</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>切換 <code>$</code>（相對 → 絕對 → 鎖列 → 鎖欄）</td>
+<td>游標停在位址上按 F4</td>
+<td>⌘＋T（或 fn＋F4）</td>
+</tr>
+<tr>
+<td>向下填滿（選取範圍，第一列有公式）</td>
+<td>Ctrl＋D</td>
+<td>⌘＋D（Control＋D 也可以）</td>
+</tr>
+<tr>
+<td>向右填滿</td>
+<td>Ctrl＋R</td>
+<td>⌘＋R</td>
+</tr>
+<tr>
+<td>快速填滿到資料最後一列</td>
+<td>雙擊儲存格右下角的小方塊（填滿控點）</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>顯示公式／顯示數值</td>
+<td>Ctrl＋<code>（數字 1 左邊的鍵） | Control＋</code></td>
+<td></td>
+</tr>
+<tr>
+<td>編輯儲存格</td>
+<td>F2</td>
+<td>Control＋U（或直接點公式列）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>這個網站上的試算表也可以用 Ctrl＋D、Ctrl＋R、Ctrl＋`，以及工具列的「向下填滿」「顯示公式」。</p>
+<p class="plain">即：會跟著列移動的用相對參照，整張表共用的參數加 <code>$</code>；寫好第一列再整個選起來向下填滿。</p></section><section class="sec" id="s1-3" data-label="1.3 日期就是數字"><h2><span class="num">1.3</span>日期就是數字</h2>
+<p>Excel 把日期存成「從 1900 年 1 月 1 日算起的第幾天」，例如 2026/10/2 存的是 46297。所以：</p>
+<ul>
+<li><strong>兩個日期相減就是天數</strong>：<code>=到期日-交割日</code>。</li>
+<li>日期可以和數字比大小、加減：<code>=交割日+7</code> 是一週後。</li>
+<li>格子顯示成一串數字時，是格式的問題：選取後按 Ctrl＋1（Mac：⌘＋1）→「日期」。</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>函數</th>
+<th>寫法</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DATE</code></td>
+<td><code>=DATE(2026,10,2)</code></td>
+<td>做出一個日期（年, 月, 日）</td>
+</tr>
+<tr>
+<td><code>EDATE</code></td>
+<td><code>=EDATE(日期,月數)</code></td>
+<td>往後（正數）或往前（負數）幾個月，日期的「號」不變</td>
+</tr>
+<tr>
+<td><code>EOMONTH</code></td>
+<td><code>=EOMONTH(日期,月數)</code></td>
+<td>往前後幾個月那個月的<strong>最後一天</strong></td>
+</tr>
+<tr>
+<td><code>WEEKDAY</code></td>
+<td><code>=WEEKDAY(日期,1)</code></td>
+<td>星期幾：週日 1、週一 2、…、週五 6、週六 7</td>
+</tr>
+<tr>
+<td><code>YEAR</code>、<code>MONTH</code>、<code>DAY</code></td>
+<td><code>=MONTH(日期)</code></td>
+<td>取出年、月、日</td>
+</tr>
+</tbody>
+</table></div>
+<p>考場上直接在格子裡打 <code>2026/10/2</code>，Excel 會自動當成日期。在公式裡要寫日期時用 <code>DATE(2026,10,2)</code>，<strong>不要</strong>寫 <code>2026/10/2</code>（會被當成 2026 除以 10 再除以 2）。</p>
+<div class="box key">
+<div class="bh"><span class="tag">重點</span><span class="bt">美債到期日在月底時，付息日也在月底</span></div>
+<p>2031/9/30 到期、半年付息的美債，付息日是每年 3/31 與 9/30。用 <code>EDATE(到期日,-6)</code> 往回推會得到 <strong>3/30</strong>（只改月份，號碼維持 30），要用 <code>EOMONTH(到期日,-6)</code> 才是 3/31。Excel 的 <code>COUPNCD</code>、<code>COUPPCD</code> 等付息日函數會自動處理月底，<a href="ch03.html">第 3 章</a>會用到。</p>
+</div>
+<div class="xl-block" id="xl-ch01-dates"><div class="xl-head">Excel 練習　日期就是數字：天數、星期幾、往回推付息日<small>（ch01-dates）</small></div><ol class="xl-steps"><li>B3 輸入 <code>=B2-B1</code>，B4 輸入 <code>=B3/365</code>，B5 輸入 <code>=WEEKDAY(B1,1)</code>。</li><li>B9 輸入 <code>=EOMONTH($B$2,-6*A9)</code>、C9 輸入 <code>=EDATE($B$2,-6*A9)</code>，選取 B9:C19 向下填滿。到期日鎖 $，期次 A9 不鎖。</li><li>比較 B、C 兩欄：3 月那幾列 C 欄是 3/30，B 欄是 3/31。美債到期日在月底時，付息日都在月底。</li><li>B20:B22 用 COUPNCD、COUPPCD、COUPNUM 直接得到：下次付息 2027/03/31、上次付息 2026/09/30、還有 10 次。</li></ol><div class="xl" data-sheet="ch01-dates"></div></div>
+
+<div class="box easy">
+<div class="bh"><span class="tag">最簡單的算法</span><span class="bt">天數不用記函數</span></div>
+<p>「隔幾天」一律用兩個日期相減。隔夜 <span class="gl" tabindex="0" role="button" data-g="附買回">Repo</span> 要知道一筆交易跨幾天（週五到下週一是 3 天），就用「下一個交易日 − 今天」，連 <code>WEEKDAY</code> 都不用判斷，遇到國定假日也自動正確（<a href="ch06.html">第 6 章</a>）。</p>
+</div>
+<p class="plain">即：日期是數字，相減就是天數；公式裡用 DATE 打日期；月底到期的債券往回推付息日要用 EOMONTH。</p></section><section class="sec" id="s1-4" data-label="1.4 文字日期：拆出年、月、季"><h2><span class="num">1.4</span>文字日期：拆出年、月、季</h2>
+<p>從網站下載的資料（例如 FDIC 的銀行倒閉清單）常把日期存成文字 <code>"6/28/1980"</code>（月/日/年），不能直接相減，也不能用 <code>MONTH</code>。做法是把文字拆開：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>要什麼</th>
+<th>公式</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>年</td>
+<td><code>=VALUE(RIGHT(A2,4))</code></td>
+<td>最右邊 4 個字是年份，<code>VALUE</code> 把文字變數字</td>
+</tr>
+<tr>
+<td>月</td>
+<td><code>=VALUE(LEFT(A2,FIND("/",A2)-1))</code></td>
+<td><code>FIND("/",A2)</code> 找第一個斜線的位置，前面的字就是月份</td>
+</tr>
+<tr>
+<td>年月</td>
+<td><code>=TEXT(DATE(年,月,1),"yyyy/mm")</code></td>
+<td>做出當月 1 號，再轉成 1980/06 這種文字</td>
+</tr>
+<tr>
+<td>季</td>
+<td><code>=ROUNDUP(月/3,0)</code></td>
+<td>1～3 月→1、4～6 月→2、7～9 月→3、10～12 月→4</td>
+</tr>
+</tbody>
+</table></div>
+<p>原作業用 <code>NUMBERVALUE</code> 取代 <code>VALUE</code>、用四層 <code>IF</code> 判斷季，結果相同；<code>ROUNDUP(月/3,0)</code> 一行就好。</p>
+<div class="box easy">
+<div class="bh"><span class="tag">最簡單的算法</span><span class="bt">不想寫公式的方法：資料剖析</span></div>
+<p>選取整欄文字日期 →「資料」→「資料剖析」→ 選「分隔符號」→ 勾「其他」並輸入 <code>/</code> → 完成，月、日、年會拆成三欄（Windows 與 Mac 都在「資料」索引標籤）。考試若只要結果、不看公式，這樣最快；但要能重算，還是寫公式比較好。</p>
+</div>
+<div class="xl-block" id="xl-ch01-text"><div class="xl-head">Excel 練習　文字日期整理：從 &quot;6/28/1980&quot; 拆出年、月、年月、季<small>（ch01-text）</small></div><ol class="xl-steps"><li>C2 輸入 <code>=VALUE(RIGHT(A2,4))</code>，D2 輸入 <code>=VALUE(LEFT(A2,FIND("/",A2)-1))</code>。</li><li>E2 輸入 <code>=TEXT(DATE(C2,D2,1),"yyyy/mm")</code>，F2 輸入 <code>=ROUNDUP(D2/3,0)</code>。</li><li>選取 C2:F13 向下填滿。</li></ol><div class="xl" data-sheet="ch01-text"></div></div>
+
+<p class="plain">即：文字日期用 LEFT、RIGHT、FIND 拆開，VALUE 轉成數字；季就是月份除以 3 無條件進位。</p></section><section class="sec" id="s1-5" data-label="1.5 條件計數：COUNTIFS"><h2><span class="num">1.5</span>條件計數：COUNTIFS</h2>
+<p>「每一季有幾家銀行倒閉、幾家被援助」這種表，可以用樞紐分析表（「插入」→「樞紐分析表」，把年、季拖到列，RESTYPE 拖到欄，ID 拖到值並選「計數」），也可以一格公式寫完：</p>
+<p><code>=COUNTIFS(季的範圍, 這一列的季, 類型的範圍, 這一欄的類型)</code></p>
+<p><code>COUNTIFS</code> 的條件成對出現（範圍1, 條件1, 範圍2, 條件2…），所有條件都符合才算一筆。表頭用 <code>$E2</code>（鎖欄）、<code>F$1</code>（鎖列），一格公式往右、往下填滿就是整張表。同類的還有 <code>SUMIFS(加總範圍, 條件範圍1, 條件1, …)</code>。</p>
+<div class="xl-block" id="xl-ch01-count"><div class="xl-head">Excel 練習　COUNTIFS：按季、按類型數案件（代替樞紐分析表）<small>（ch01-count）</small></div><ol class="xl-steps"><li>C2 輸入季的公式並向下填滿到 C23。</li><li>F2 輸入 <code>=COUNTIFS($C$2:$C$23,$E2,$B$2:$B$23,F$1)</code>，選取 F2:G5 先向下填滿、再向右填滿（或複製 F2 貼到 F2:G5）。</li><li>H 欄加總，第 6 列加總全年：1980 年 FAILURE 10 件、ASSISTANCE 12 件。</li></ol><div class="xl" data-sheet="ch01-count"></div></div>
+
+<p class="plain">即：COUNTIFS 一次判斷多個條件；搭配混合參照，一格公式填滿整張統計表。</p></section><section class="sec" id="s1-6" data-label="1.6 模擬分析三工具：目標搜尋、規劃求解、運算列表"><h2><span class="num">1.6</span>模擬分析三工具：目標搜尋、規劃求解、運算列表</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>做什麼</th>
+<th>本講義用在哪</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目標搜尋（Goal Seek）</td>
+<td>改<strong>一個</strong>數字，讓<strong>一格公式</strong>等於目標值</td>
+<td>反推 YTM（第 4 章）、投資組合 YTM（第 11 章）</td>
+</tr>
+<tr>
+<td>規劃求解（Solver）</td>
+<td>改<strong>多個</strong>數字，讓目標格最大、最小或等於某值，可加限制式</td>
+<td>同時調整權重與組合殖利率（第 12 章，可用解聯立方程式代替）</td>
+</tr>
+<tr>
+<td>運算列表（Data Table）</td>
+<td>一個輸入換成一排值，一次算出一排結果</td>
+<td>價格–殖利率曲線（第 2 章）、再投資利率敏感度（第 7 章）</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box menu">
+<div class="bh"><span class="tag">選單在哪裡（Windows／Mac）</span><span class="bt">選單位置</span></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>Windows</th>
+<th>Mac</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目標搜尋</td>
+<td>「資料」→「模擬分析」→「目標搜尋」</td>
+<td>「資料」→「模擬分析」→「目標搜尋」（舊版：「工具」→「目標搜尋」）</td>
+</tr>
+<tr>
+<td>運算列表</td>
+<td>「資料」→「模擬分析」→「運算列表」</td>
+<td>「資料」→「模擬分析」→「運算列表」</td>
+</tr>
+<tr>
+<td>啟用規劃求解</td>
+<td>「檔案」→「選項」→「增益集」→ 下方「管理：Excel 增益集」按「執行」→ 勾「規劃求解增益集」</td>
+<td>「工具」→「Excel 增益集」→ 勾「規劃求解增益集（Solver Add-in）」</td>
+</tr>
+<tr>
+<td>使用規劃求解</td>
+<td>「資料」→ 最右邊「規劃求解」</td>
+<td>「資料」→「規劃求解」</td>
+</tr>
+<tr>
+<td>插入散佈圖</td>
+<td>「插入」→「散佈圖」</td>
+<td>「插入」→「圖表」→「XY（散佈圖）」</td>
+</tr>
+<tr>
+<td>樞紐分析表</td>
+<td>「插入」→「樞紐分析表」</td>
+<td>「插入」→「樞紐分析表」</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>目標搜尋的三個欄位</strong>：</p>
+<ul>
+<li><strong>目標儲存格</strong>：有公式的那一格，例如「現金流現值合計」。</li>
+<li><strong>目標值</strong>：你希望它等於多少，例如市價 99.9767。只能打數字，不能參照儲存格。</li>
+<li><strong>變數儲存格</strong>：要被改的那一格，例如「YTM」。這一格必須放<strong>數字</strong>（先打一個猜測值，例如 5%），不能是公式。</li>
+</ul>
+<p><strong>運算列表</strong>（一個變數）：把要試的殖利率由上往下排成一欄（例如 H4:H35），在右邊一欄的<strong>上一列</strong>（I3）參照要算的結果（<code>=F7</code> 價格），選取 H3:I35 →「運算列表」→「欄變數儲存格」選原本的殖利率輸入格 →確定。Excel 會把每一個殖利率代進去，算出對應價格。這個網站的試算表沒有運算列表，同樣的事用「每一列自己算一次」再向下填滿就好（<a href="ch02.html">第 2 章</a>示範），考試時兩種都可以。</p>
+<div class="xl-block" id="xl-ch01-goal"><div class="xl-head">Excel 練習　目標搜尋：反推讓 100 元 5 年後變 120 元的年利率<small>（ch01-goal）</small></div><ol class="xl-steps"><li>B3 先輸入 <code>5%</code>，B4 輸入 <code>=B1*(1+B3)^5</code>。</li><li>按工具列「目標搜尋」：目標儲存格 <code>B4</code>、目標值 <code>120</code>、變數儲存格 <code>B3</code>，按執行，B3 變成 3.7137%。</li><li>B5 用 <code>=RATE(5,0,-B1,B2)</code> 直接算，兩個答案一樣。</li></ol><div class="xl" data-sheet="ch01-goal"></div></div>
+
+<div class="box easy">
+<div class="bh"><span class="tag">最簡單的算法</span><span class="bt">目標搜尋找不到解怎麼辦</span></div>
+<p>先在變數儲存格打一個接近的猜測值再執行（殖利率打 5%、不要留空白或 0）。結果出來後，再按一次目標搜尋可以更精確。如果題目允許，<code>RATE</code>、<code>YIELD</code>、<code>IRR</code> 這些函數本身就會算，不用目標搜尋。</p>
+</div>
+<p class="plain">即：目標搜尋＝改一格讓另一格等於目標；規劃求解＝改多格；運算列表＝一次試一排輸入。選單都在「資料」→「模擬分析」，規劃求解要先啟用增益集。</p></section><section class="sec" id="s1-7" data-label="1.7 練習題"><h2><span class="num">1.7</span>練習題</h2>
+<article class="q" id="q1-1">
+<div class="q-meta">
+<h4><a href="#q1-1">練習 1-1</a></h4><span class="q-title">絕對參照</span></div>
+<div class="q-text">
+<p>現金流表的折現因子寫在 J4：<code>=(1+C4/C5)^(-H4*C5)</code>，往下填滿到 J13 後發現 J5 以下全部是錯的。為什麼？怎麼改？</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>C4（殖利率）與 C5（每年付息次數）沒有加 <code>$</code>，往下填滿時變成 C5、C6…，參照到別的格子。改成 <code>=(1+$C$4/$C$5)^(-H4*$C$5)</code>：殖利率、付息次數鎖住，只有這一列的時間 H4 跟著移動。</p>
+</div>
+</article>
+<article class="q" id="q1-2">
+<div class="q-meta">
+<h4><a href="#q1-2">練習 1-2</a></h4><span class="q-title">日期在公式裡怎麼寫</span></div>
+<div class="q-text">
+<p>在 B1 打 <code>=2026/10/2-2026/7/30</code> 想算天數，結果是一個很小的數字。為什麼？應該怎麼寫？</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>公式裡的 <code>2026/10/2</code> 會被當成除法（2026÷10÷2＝101.3）。日期要用 <code>DATE</code>：<code>=DATE(2026,10,2)-DATE(2026,7,30)</code>，得到 64 天。更好的做法是把兩個日期分別打在 A1、A2（直接打 2026/10/2 會變成日期），再寫 <code>=A1-A2</code>。</p>
+</div>
+</article>
+<article class="q" id="q1-3">
+<div class="q-meta">
+<h4><a href="#q1-3">練習 1-3</a></h4><span class="q-title">目標搜尋的變數儲存格</span></div>
+<div class="q-text">
+<p>同學用目標搜尋反推 YTM：目標儲存格是現值合計、目標值 99.9767，變數儲存格選了「折現因子」那一欄的 J4，結果 Excel 說「儲存格必須包含值」。錯在哪？</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>變數儲存格必須是<strong>放數字的輸入格</strong>（YTM 那一格，例如 C4），不能是公式。折現因子 J4 本身是公式，而且只是 10 個折現因子中的一個。正確設定：目標儲存格＝現值合計、目標值＝全價、變數儲存格＝YTM 輸入格（先打 5%）。</p>
+</div>
+</article>
+<article class="q" id="q1-4">
+<div class="q-meta">
+<h4><a href="#q1-4">練習 1-4</a></h4><span class="q-title">季別</span></div>
+<div class="q-text">
+<p>月份在 D2，同學寫 <code>=IF(D2&lt;=3,1,IF(D2&lt;=6,2,IF(D2&lt;=9,3,4)))</code>。有沒有更短的寫法？</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p><code>=ROUNDUP(D2/3,0)</code>。1、2、3 月除以 3 是 0.33、0.67、1，無條件進位都是 1；4～6 月是 1.33～2，進位都是 2，以此類推。</p>
+</div>
+</article></section>
+<nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="index.html"><small>← 上一章</small>首頁</a><a class="next" href="ch02.html"><small>下一章 →</small>第 2 章　貨幣時間價值與財務函數</a></nav></main>
+<footer class="site-foot"><span>固定收益證券 Excel 上機實作｜課程筆記</span></footer>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/search.js?v=ca4cd93e"></script>
+<script src="assets/glossary.js?v=2e00f5a5"></script>
+<script src="assets/site.js?v=484e1572"></script>
+</body></html>

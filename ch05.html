@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 5 章 公債標售與新券票面利率｜固定收益證券 Excel 上機實作</title>
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('notes:theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=ffd5af7f">
+<link rel="stylesheet" href="assets/ifrs.css?v=4b0d119d"><script>window.SHEETS={"ch05-avg": {"id": "ch05-avg", "title": "得標加權平均殖利率、最高得標殖利率與票面利率", "rows": 16, "cols": 4, "cells": {"A1": "投資人", "B1": "得標金額（億元）", "C1": "競標殖利率", "A2": "A", "B2": 3, "C2": 0.011, "A3": "B", "B3": 5, "C3": 0.012, "A4": "C", "B4": 2, "C4": 0.013, "A6": "得標加權平均殖利率", "A7": "最高得標殖利率（High Yield）", "A8": "票面利率級距", "B8": 0.00125, "A9": "票面利率（不高於 High Yield 的最大 0.125% 級距）", "A10": "對照：加權平均取「最近」級距", "A11": "加權平均離 1.25% 幾 bp", "A12": "加權平均離 1.125% 幾 bp", "A14": "新券發行日（也是交割日）", "B14": "=DATE(2026,8,15)", "A15": "到期日（10 年）", "B15": "=DATE(2036,8,15)", "A16": "發行價格（每 100 面額，半年付息）"}, "targets": {"B6": "=SUMPRODUCT(B2:B4,C2:C4)/SUM(B2:B4)", "B7": "=MAX(C2:C4)", "B9": "=FLOOR(B7,B8)", "B10": "=MROUND(B6,B8)", "B11": "=(0.0125-B6)*10000", "B12": "=(B6-0.01125)*10000", "B16": "=PRICE(B14,B15,B9,B7,100,2,1)"}, "fmt": {"C2:C4": "0.00%", "B6:B7": "0.0000%", "B8": "0.000%", "B9:B10": "0.000%", "B11:B12": "0.0", "B14:B15": "yyyy/mm/dd", "B16": "0.0000"}, "style": {"A1:C1": "head", "A6:A7": "bold", "A9": "bold"}, "widths": {"A": 300, "B": 110, "C": 120, "D": 20}, "hints": {"B6": "加權平均＝Σ(金額 × 殖利率) ÷ Σ金額。SUMPRODUCT(範圍1,範圍2) 就是對應相乘再加總。", "B7": "所有標單都得標時，最高得標殖利率就是最大的那個殖利率。", "B9": "FLOOR(數字,級距)：往下取到級距的整數倍。1.30% 往下取 0.125% 的倍數＝1.25%。", "B10": "MROUND(數字,級距)：取最接近的倍數。1.19% 最接近 1.25%（差 6bp），不是 1.125%（差 6.5bp）。", "B16": "票面利率 1.25% 低於得標殖利率 1.30%，所以以小幅折價發行。"}, "xlsx": "xlsx/ch05-avg.xlsx"}, "ch05-stop": {"id": "ch05-stop", "title": "標售分配：累計金額、部分得標與最高得標殖利率、Tail", "rows": 9, "cols": 8, "cells": {"A1": "競標殖利率（由低到高）", "B1": "投標金額", "C1": "累計金額", "D1": "得標金額", "E1": "結果", "G1": "發行金額", "H1": 100, "G2": "得標筆數", "G3": "最高得標殖利率（stop-out）", "G4": "得標加權平均殖利率", "G5": "票面利率", "G6": "投標倍數（bid-to-cover）", "G7": "WI 殖利率（標售前）", "H7": 0.012, "G8": "Auction Tail（bp）", "G9": "判讀", "A2": 0.011, "B2": 15, "A3": 0.0115, "B3": 20, "A4": 0.0118, "B4": 25, "A5": 0.012, "B5": 30, "A6": 0.0122, "B6": 20, "A7": 0.0125, "B7": 15, "A8": 0.013, "B8": 10}, "targets": {"C2": "=SUM($B$2:B2)", "D2": "=MAX(0,MIN(B2,$H$1-(C2-B2)))", "E2": "=IF(D2=B2,\"全部得標\",IF(D2>0,\"部分得標\",\"落標\"))", "H2": "=COUNTIF(D2:D8,\">0\")", "H3": "=INDEX(A2:A8,H2)", "H4": "=SUMPRODUCT(A2:A8,D2:D8)/SUM(D2:D8)", "H5": "=FLOOR(H3,0.125%)", "H6": "=SUM(B2:B8)/H1", "H8": "=(H3-H7)*10000", "H9": "=IF(H8>0,\"Tailing：需求偏弱\",IF(H8<0,\"Stop-through：需求強\",\"In line\"))", "C3": "=SUM($B$2:B3)", "C4": "=SUM($B$2:B4)", "C5": "=SUM($B$2:B5)", "C6": "=SUM($B$2:B6)", "C7": "=SUM($B$2:B7)", "C8": "=SUM($B$2:B8)", "D3": "=MAX(0,MIN(B3,$H$1-(C3-B3)))", "D4": "=MAX(0,MIN(B4,$H$1-(C4-B4)))", "D5": "=MAX(0,MIN(B5,$H$1-(C5-B5)))", "D6": "=MAX(0,MIN(B6,$H$1-(C6-B6)))", "D7": "=MAX(0,MIN(B7,$H$1-(C7-B7)))", "D8": "=MAX(0,MIN(B8,$H$1-(C8-B8)))", "E3": "=IF(D3=B3,\"全部得標\",IF(D3>0,\"部分得標\",\"落標\"))", "E4": "=IF(D4=B4,\"全部得標\",IF(D4>0,\"部分得標\",\"落標\"))", "E5": "=IF(D5=B5,\"全部得標\",IF(D5>0,\"部分得標\",\"落標\"))", "E6": "=IF(D6=B6,\"全部得標\",IF(D6>0,\"部分得標\",\"落標\"))", "E7": "=IF(D7=B7,\"全部得標\",IF(D7>0,\"部分得標\",\"落標\"))", "E8": "=IF(D8=B8,\"全部得標\",IF(D8>0,\"部分得標\",\"落標\"))"}, "fmt": {"A2:A8": "0.00%", "H3:H5": "0.000%", "H6": "0.00", "H7": "0.00%", "H8": "0.0"}, "style": {"A1:E1": "head", "G3": "bold", "G8": "bold"}, "widths": {"A": 150, "B": 80, "C": 80, "D": 80, "E": 80, "F": 16, "G": 220, "H": 100}, "hints": {"C2": "累計＝從第一筆加到這一筆：$B$2:B2 上端鎖住、下端跟著移動。", "D2": "這一筆之前已經分出去 (C2−B2)，剩下的額度是 發行金額 −(C2−B2)；得標金額取「投標金額」和「剩下額度」較小的，不能是負數。", "H2": "COUNTIF(範圍,\">0\") 數有幾筆得標。", "H3": "標單由低到高排好，最後一筆得標的殖利率就是最高得標殖利率：INDEX(殖利率欄, 得標筆數)。", "H4": "只用得標金額加權。", "H6": "投標總額 ÷ 發行金額。", "H8": "Tail（bp）＝(最高得標殖利率 − WI 殖利率) × 10000。"}, "xlsx": "xlsx/ch05-stop.xlsx"}};</script><script defer src="assets/sheet.js?v=240b42da"></script><script defer src="assets/ifrs.js?v=49544fe9"></script>
+</head><body data-page="ch05" data-mode="course" data-course="fixedincome" data-key="fixedincome">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="topbar"><a class="brand" href="index.html" aria-label="固定收益證券 Excel 上機實作｜課程筆記首頁"><span>固定收益證券 Excel 上機實作</span><span class="sub">｜課程筆記</span></a>
+<div class="pickers"><label for="unitSelect">選擇單元</label><select id="unitSelect" aria-label="選擇單元"><option value="index.html">首頁：課程介紹與使用說明</option><option value="exam.html">工具：測驗模式</option><option value="notes.html">工具：我的重點與筆記</option><option value="ch01.html">第 1 章　Excel 上機基本功</option><option value="ch02.html">第 2 章　貨幣時間價值與財務函數</option><option value="ch03.html">第 3 章　付息日、應計利息、淨價與全價</option><option value="ch04.html">第 4 章　債券定價與到期殖利率</option><option value="ch05.html" selected>第 5 章　公債標售與新券票面利率</option><option value="ch06.html">第 6 章　附買回（Repo）與養券 Carry</option><option value="ch07.html">第 7 章　債券報酬率拆解：本金、票息與利息再投資</option><option value="ch08.html">第 8 章　存續期間：Macaulay、Modified、Dollar Duration 與 DV01</option><option value="ch09.html">第 9 章　凸性與價格變動的估計</option><option value="ch10.html">第 10 章　殖利率曲線：折現因子、即期利率與遠期利率</option><option value="ch11.html">第 11 章　免疫策略與債券投資組合</option><option value="ch12.html">第 12 章　凸性加碼與殖利率曲線交易</option><option value="ch13.html">第 13 章　上機考總複習：函數速查與模擬題</option></select></div></header>
+<main class="wrap" id="main"><nav class="crumbs" aria-label="目前位置"><a href="index.html">首頁</a><span class="sep">›</span><span>課程筆記</span><span class="sep">›</span><span>第 5 章</span></nav><header class="ch-head"><p class=eyebrow>第 5 章</p><h1>公債標售與新券票面利率</h1><p class="ch-meta"><span>5 節</span><span>2 個 Excel 練習</span><span>4 題練習</span><span>閱讀約 7 分鐘</span></p><details class="ch-toc"><summary>本章目錄（5 節）</summary><ol><li><a href="#s5-1"><span>5.1</span>標售的時間軸與 when-issued</a></li><li><a href="#s5-2"><span>5.2</span>加權平均殖利率、最高得標殖利率、票面利率</a></li><li><a href="#s5-3"><span>5.3</span>誰得標：累計金額分配表</a></li><li><a href="#s5-4"><span>5.4</span>Auction Tail：標售結果和市場預期比</a></li><li><a href="#s5-5"><span>5.5</span>練習題</a></li></ol></details></header>
+<p class="pdf-dl"><a href="pdf/第05章_公債標售與新券票面利率.pdf" download>下載本單元 PDF</a></p><div class="ch-intro"><p>新發行的公債怎麼決定票面利率與發行價格？這一章用課堂（第 8 週）的例子，算出得標加權平均<span class="gl" tabindex="0" role="button" data-g="到期殖利率">殖利率</span>、<span class="gl" tabindex="0" role="button" data-g="最高得標殖利率">最高得標殖利率</span>、票面利率與發行價格，再用累計金額做一次「誰得標、得多少」的分配表，最後用 <span class="gl" tabindex="0" role="button" data-g="Auction Tail">Auction Tail</span> 判斷標售結果比市場預期好還是差。</p></div><section class="sec" id="s5-1" data-label="5.1 標售的時間軸與 when-issued"><h2><span class="num">5.1</span>標售的時間軸與 when-issued</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>時點</th>
+<th>發生什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>公告日 Announcement</td>
+<td>財政部公布要發哪一種券、發多少、標售日與發行日</td>
+</tr>
+<tr>
+<td>灰色期間 Gray period</td>
+<td>公告後到發行前。這段期間已經可以先買賣，叫 <strong><span class="gl" tabindex="0" role="button" data-g="when-issued">when-issued</span>（WI）交易</strong>，以殖利率報價（票面利率還沒決定）</td>
+</tr>
+<tr>
+<td>標售日 Auction</td>
+<td>投標人填殖利率與金額，決定最高得標殖利率與票面利率</td>
+</tr>
+<tr>
+<td>發行日 Issue date</td>
+<td>交割、開始計息</td>
+</tr>
+</tbody>
+</table></div>
+<p>WI 交易就是一種遠期交易：今天約定、發行日才交割。標售前市場上的 WI 殖利率，代表市場對這次標售結果的預期。</p>
+<p class="plain">即：公告到發行之間可以先用 WI 殖利率交易，WI 殖利率是市場對標售結果的預期。</p></section><section class="sec" id="s5-2" data-label="5.2 加權平均殖利率、最高得標殖利率、票面利率"><h2><span class="num">5.2</span>加權平均殖利率、最高得標殖利率、票面利率</h2>
+<p>課堂例子：發行 10 億元，三位投資人得標：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>投資人</th>
+<th>得標金額</th>
+<th>競標殖利率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>3 億元</td>
+<td class="n">1.10%</td>
+</tr>
+<tr>
+<td>B</td>
+<td>5 億元</td>
+<td class="n">1.20%</td>
+</tr>
+<tr>
+<td>C</td>
+<td>2 億元</td>
+<td class="n">1.30%</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><strong>得標加權平均殖利率</strong>＝\(\dfrac{3\times1.10\%+5\times1.20\%+2\times1.30\%}{3+5+2}=1.19\%\)。Excel：<code>=SUMPRODUCT(金額,殖利率)/SUM(金額)</code>。</li>
+<li><strong>最高得標殖利率（High Yield）</strong>＝1.30%：最後一個被接受的標單。</li>
+<li><strong>票面利率</strong>：美國財政部以 <strong>0.125%（12.5bp）為級距</strong>，選「不高於 High Yield 的最大級距」，讓新券以平價或小幅折價發行。1.30% 往下取 0.125% 的倍數＝<strong>1.25%</strong>。Excel：<code>=FLOOR(1.30%,0.125%)</code>。</li>
+<li>如果改用加權平均 1.19% 取「最近」級距：1.19% 離 1.25% 6bp、離 1.125% 6.5bp，也是 1.25%（<code>MROUND(1.19%,0.125%)</code>）。這個例子兩種做法剛好一樣，但<strong>美國實際的規則是用 High Yield 往下取</strong>。</li>
+<li><strong>發行價格</strong>：用 <code>PRICE(發行日,到期日,票面利率,High Yield,100,2,1)</code>。票面利率 1.25% 低於殖利率 1.30%，價格略低於 100（10 年期約 99.53）。</li>
+</ol>
+<div class="box memo">
+<div class="bh"><span class="tag">考前背這個</span><span class="bt">FLOOR 與 MROUND</span></div>
+<ul>
+<li><code>FLOOR(數字, 級距)</code>：往下取級距的倍數（票面利率用這個）。</li>
+<li><code>CEILING(數字, 級距)</code>：往上取。</li>
+<li><code>MROUND(數字, 級距)</code>：取最接近的倍數。</li>
+<li>級距 0.125% 可以寫 <code>0.125%</code> 或 <code>0.00125</code>。</li>
+</ul>
+</div>
+<div class="xl-block" id="xl-ch05-avg"><div class="xl-head">Excel 練習　得標加權平均殖利率、最高得標殖利率與票面利率<small>（ch05-avg）</small></div><ol class="xl-steps"><li>B6 用 <code>=SUMPRODUCT(B2:B4,C2:C4)/SUM(B2:B4)</code>，得 1.19%。</li><li>B7 用 MAX 得 1.30%；B9 用 <code>=FLOOR(B7,B8)</code> 得票面利率 1.25%。</li><li>B16 用 PRICE 算發行價格：交割日＝發行日，所以沒有應計利息，價格 99.5326（小於 100）。</li></ol><div class="xl" data-sheet="ch05-avg"></div></div>
+
+<p class="plain">即：票面利率＝FLOOR(最高得標殖利率, 0.125%)，所以新券以平價或小幅折價發行。</p></section><section class="sec" id="s5-3" data-label="5.3 誰得標：累計金額分配表"><h2><span class="num">5.3</span>誰得標：累計金額分配表</h2>
+<p>實際的標售有很多張標單。把標單依殖利率<strong>由低到高</strong>排好（殖利率越低＝出價越高），從最低的開始分配，直到發行金額分完：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>欄</th>
+<th>公式（第一列）</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>累計金額</td>
+<td><code>=SUM($B$2:B2)</code></td>
+<td>從第一筆加到這一筆</td>
+</tr>
+<tr>
+<td>得標金額</td>
+<td><code>=MAX(0,MIN(B2,發行金額-(C2-B2)))</code></td>
+<td>投標金額與剩下額度取小者，不能是負數</td>
+</tr>
+<tr>
+<td>結果</td>
+<td><code>=IF(D2=B2,"全部得標",IF(D2&gt;0,"部分得標","落標"))</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>最後一筆有得標的殖利率就是<strong>最高得標殖利率（stop-out yield）</strong>：<code>=INDEX(殖利率欄, COUNTIF(得標金額欄,"&gt;0"))</code>。</p>
+<p><strong>投標倍數（bid-to-cover）</strong>＝投標總額 ÷ 發行金額，越高代表需求越強。</p>
+<div class="box std">
+<div class="bh"><span class="tag">課堂補充</span><span class="bt">單一價格標與複數價格標</span></div>
+<ul>
+<li><strong>複數價格標（discriminatory／pay-as-bid）</strong>：每個得標人用自己填的殖利率成交。投標人怕「贏了卻出價太高」（<strong>贏家詛咒 winner's curse</strong>），會故意把殖利率填高一點（<strong>bid shading</strong>）。</li>
+<li><strong>單一價格標（uniform-price）</strong>：所有得標人都用最高得標殖利率成交，贏家詛咒較輕，投標人比較敢照真實評價出價。美國公債 1998 年起全面採用單一價格標。</li>
+</ul>
+</div>
+<p class="plain">即：標單依殖利率由低到高累計，分完發行金額為止；最後一筆得標的殖利率就是 stop-out yield。</p></section><section class="sec" id="s5-4" data-label="5.4 Auction Tail：標售結果和市場預期比"><h2><span class="num">5.4</span>Auction Tail：標售結果和市場預期比</h2>
+<p>\[\text{Tail（bp）}=(\text{最高得標殖利率}-\text{標售前 WI 殖利率})\times100\ \ (\text{以 \% 計})\]</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>最高得標殖利率</th>
+<th>WI 殖利率</th>
+<th>Tail</th>
+<th>解讀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="n">4.55%</td>
+<td class="n">4.50%</td>
+<td>＋5bp</td>
+<td><strong>Tailing</strong>：政府要接受較高利率才賣得完，需求偏弱</td>
+</tr>
+<tr>
+<td class="n">4.50%</td>
+<td class="n">4.50%</td>
+<td>0bp</td>
+<td><strong>In line</strong>：符合預期</td>
+</tr>
+<tr>
+<td class="n">4.47%</td>
+<td class="n">4.50%</td>
+<td>−3bp</td>
+<td><strong>Stop-through</strong>：投資人願意接受較低報酬，需求強</td>
+</tr>
+</tbody>
+</table></div>
+<p>Excel：<code>=(High Yield−WI)*10000</code>（殖利率用小數存時乘 10000 就是 bp），再用 <code>IF</code> 判斷正負。</p>
+<div class="xl-block" id="xl-ch05-stop"><div class="xl-head">Excel 練習　標售分配：累計金額、部分得標與最高得標殖利率、Tail<small>（ch05-stop）</small></div><ol class="xl-steps"><li>C2、D2、E2 寫好後向下填滿到第 8 列。1.22% 那筆只拿到 10（部分得標），之後落標。</li><li>H2:H9 依序算：最高得標殖利率 1.22%、加權平均 1.172%、票面利率 1.125%、投標倍數 1.35 倍。</li><li>WI 殖利率 1.20%，Tail＝＋2bp：得標利率比市場預期高，需求偏弱。</li></ol><div class="xl" data-sheet="ch05-stop"></div></div>
+
+<div class="box std">
+<div class="bh"><span class="tag">課堂補充</span><span class="bt">1991 年所羅門兄弟事件</span></div>
+<p>所羅門兄弟（Salomon Brothers）是美國公債的主要交易商。1991 年它用客戶名義超額投標，控制了一次 2 年期公債標售的大部分供給，再透過 <span class="gl" tabindex="0" role="button" data-g="附買回">Repo</span> 市場讓放空這張券的人借不到券、只能高價回補（corner the supply）。事件後所羅門被罰款、高層下台，財政部也加強大額部位申報。這說明 WI 與 Repo 市場和標售結果是連動的。</p>
+</div>
+<p class="plain">即：Tail 為正代表標售利率比市場預期高、需求弱；為負代表需求強。</p></section><section class="sec" id="s5-5" data-label="5.5 練習題"><h2><span class="num">5.5</span>練習題</h2>
+<article class="q" id="q5-1">
+<div class="q-meta">
+<h4><a href="#q5-1">練習 5-1</a></h4><span class="q-title">票面利率怎麼決定</span></div>
+<div class="q-text">
+<p>最高得標殖利率 4.61%，新券票面利率是多少？以平價、溢價還是折價發行？</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p><code>=FLOOR(4.61%,0.125%)</code>＝4.5%。票面利率 4.5% 低於殖利率 4.61%，小幅折價發行。</p>
+</div>
+</article>
+<article class="q" id="q5-2">
+<div class="q-meta">
+<h4><a href="#q5-2">練習 5-2</a></h4><span class="q-title">Tail</span></div>
+<div class="q-text">
+<p>WI 殖利率 3.85%，標售結果最高得標殖利率 3.82%，Tail 是多少？代表什麼？</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>(3.82%−3.85%)×10000＝−3bp，stop-through：投資人願意用比市場預期更低的殖利率（更高的價格）買，需求強。</p>
+</div>
+</article>
+<article class="q" id="q5-3">
+<div class="q-meta">
+<h4><a href="#q5-3">練習 5-3</a></h4><span class="q-title">部分得標</span></div>
+<div class="q-text">
+<p>發行 100，殖利率由低到高的標單累計到第 5 筆時是 110、第 5 筆投標 20。第 5 筆得標多少？</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>前 4 筆累計 110−20＝90，剩下 10，所以第 5 筆得標 10（部分得標），之後全部落標。</p>
+</div>
+</article>
+<article class="q" id="q5-4">
+<div class="q-meta">
+<h4><a href="#q5-4">練習 5-4</a></h4><span class="q-title">贏家詛咒</span></div>
+<div class="q-text">
+<p>為什麼在複數價格標下，投標人會把殖利率填得比自己心中的評價高一點？</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>複數價格標用自己填的殖利率成交。能得標通常表示你出的價是所有人裡最高的（殖利率最低），很可能高估了這張券的價值，得標反而吃虧（贏家詛咒）。所以投標人會把殖利率填高一點（bid shading）來保護自己。單一價格標下大家都以最高得標殖利率成交，這個問題比較小。</p>
+</div>
+</article></section>
+<nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="ch04.html"><small>← 上一章</small>第 4 章　債券定價與到期殖利率</a><a class="next" href="ch06.html"><small>下一章 →</small>第 6 章　附買回（Repo）與養券 Carry</a></nav></main>
+<footer class="site-foot"><span>固定收益證券 Excel 上機實作｜課程筆記</span></footer>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/search.js?v=ca4cd93e"></script>
+<script src="assets/glossary.js?v=2e00f5a5"></script>
+<script src="assets/site.js?v=484e1572"></script>
+</body></html>
