@@ -339,10 +339,11 @@
     root.innerHTML = '';
     const bar = H('div', 'xl-bar');
     const nameBox = H('span', 'xl-name'); const fx = H('span', 'xl-fx', 'f<sub>x</sub>'); const input = H('input', 'xl-input'); input.setAttribute('aria-label', '公式列');
-    bar.append(nameBox, fx, input);
+    const fwrap = H('span', 'xl-fwrap'); const mirror = H('div', 'xl-mirror'); mirror.setAttribute('aria-hidden', 'true'); fwrap.append(mirror, input);
+    bar.append(nameBox, fx, fwrap);
     const tools = H('div', 'xl-tools');
     const btn = (t, title, fn) => { const b = H('button', '', t); b.type = 'button'; b.title = title; b.onclick = fn; tools.appendChild(b); return b; };
-    const wrap = H('div', 'xl-wrap'); const tbl = H('table', 'xl-grid'); wrap.appendChild(tbl);
+    const wrap = H('div', 'xl-wrap'); const tbl = H('table', 'xl-grid'); const refLayer = H('div', 'xl-refs'); wrap.append(tbl, refLayer);
     const msg = H('div', 'xl-msg'); msg.setAttribute('aria-live', 'polite');
     root.append(tools, bar, wrap, msg);
 
@@ -364,9 +365,38 @@
       const A = addr(sel.r, sel.c); nameBox.textContent = A + (anchor && (anchor.r !== sel.r || anchor.c !== sel.c) ? ':' + addr(anchor.r, anchor.c) : '');
       if (!editing) { const raw = M.get(A); input.value = raw === undefined ? '' : String(raw); }
       input.readOnly = A in given;
+      showRefs();
     }
+    // ---- 公式裡的參照：公式列上色＋表格上用同色框起來（和 Excel 一樣） ----
+    const REFC = ['#2f6fd6', '#d23a6b', '#7a45c8', '#16904c', '#c56a00', '#0b8d93', '#a3781a', '#c0392b'];
+    function refTokens(f) { const out = []; if (typeof f !== 'string' || f[0] !== '=') return out;
+      const re = /("(?:[^"]|"")*")|(\$?[A-Za-z]{1,3}\$?\d+(?::\$?[A-Za-z]{1,3}\$?\d+)?)(?![A-Za-z0-9_(])/g; let m;
+      while ((m = re.exec(f))) { if (m[1]) continue; const pre = f[m.index - 1]; if (pre && /[A-Za-z0-9_.]/.test(pre)) continue;
+        const [a, b] = m[2].replace(/\$/g, '').toUpperCase().split(':'); const pa = parseAddr(a), pb = parseAddr(b || a);
+        if (!pa || !pb || pa.r >= def.rows || pa.c >= def.cols) continue; out.push({ i: m.index, s: m[2], key: (a + ':' + (b || a)), pa, pb }); }
+      const keys = []; out.forEach(t => { if (keys.indexOf(t.key) < 0) keys.push(t.key); t.col = REFC[keys.indexOf(t.key) % REFC.length]; }); return out; }
+    function showRefs() {
+      const f = input.value, on = (editing || document.activeElement === input) && typeof f === 'string' && f[0] === '=';
+      const toks = on ? refTokens(f) : [];
+      fwrap.classList.toggle('xl-colored', toks.length > 0);
+      if (toks.length) { let h = '', k = 0; const e = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+        toks.forEach(t => { h += e(f.slice(k, t.i)) + '<span style="color:' + t.col + '">' + e(t.s) + '</span>'; k = t.i + t.s.length; }); h += e(f.slice(k)) + ' ';
+        mirror.innerHTML = h; mirror.scrollLeft = input.scrollLeft; } else mirror.textContent = '';
+      refLayer.innerHTML = ''; const seen = {};
+      toks.forEach(t => { if (seen[t.key]) return; seen[t.key] = 1;
+        const r0 = Math.min(t.pa.r, t.pb.r), r1 = Math.min(def.rows - 1, Math.max(t.pa.r, t.pb.r)), c0 = Math.min(t.pa.c, t.pb.c), c1 = Math.min(def.cols - 1, Math.max(t.pa.c, t.pb.c));
+        const A = tds[addr(r0, c0)], B = tds[addr(r1, c1)]; if (!A || !B) return;
+        const bx = H('div', 'xl-ref'); bx.style.cssText = `left:${tbl.offsetLeft + A.offsetLeft}px;top:${tbl.offsetTop + A.offsetTop}px;width:${B.offsetLeft + B.offsetWidth - A.offsetLeft}px;height:${B.offsetTop + B.offsetHeight - A.offsetTop}px;--rc:${t.col}`;
+        refLayer.appendChild(bx); }); }
     function rect() { const a = anchor || sel; return [Math.min(a.r, sel.r), Math.max(a.r, sel.r), Math.min(a.c, sel.c), Math.max(a.c, sel.c)]; }
-    function go(r, c, extend) { r = Math.max(0, Math.min(def.rows - 1, r)); c = Math.max(0, Math.min(def.cols - 1, c)); if (extend) { if (!anchor) anchor = { ...sel }; } else anchor = null; sel = { r, c }; paint(); const td = tds[addr(r, c)]; if (td && td.scrollIntoView) td.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+    function go(r, c, extend) { r = Math.max(0, Math.min(def.rows - 1, r)); c = Math.max(0, Math.min(def.cols - 1, c)); if (extend) { if (!anchor) anchor = { ...sel }; } else anchor = null; sel = { r, c }; paint(); const td = tds[addr(r, c)]; if (td) keepVisible(td); }
+    // 只捲動表格自己的捲軸；整個網頁不動，除非這一格已經完全跑出視窗外才最小幅度捲一點
+    function keepVisible(td) { const hh = head.offsetHeight || 28, rw = (tbl.querySelector('th.xl-rh') || {}).offsetWidth || 40;
+      const t = td.offsetTop, b = t + td.offsetHeight, l = td.offsetLeft, rt = l + td.offsetWidth;
+      if (t - hh < wrap.scrollTop) wrap.scrollTop = t - hh; else if (b > wrap.scrollTop + wrap.clientHeight) wrap.scrollTop = b - wrap.clientHeight;
+      if (l - rw < wrap.scrollLeft) wrap.scrollLeft = l - rw; else if (rt > wrap.scrollLeft + wrap.clientWidth) wrap.scrollLeft = rt - wrap.clientWidth;
+      const q = td.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight;
+      if (q.bottom < 0) window.scrollBy(0, q.top - 80); else if (q.top > vh) window.scrollBy(0, q.bottom - vh + 80); }
     function commit(a, v) { if (a in given) { say('這一格是題目給的資料，不能修改。'); return; } v = (v ?? '').trim(); if (v.startsWith('＝')) v = '=' + v.slice(1); M.set(a, v); delete marks[a]; save(); }
     function say(t, cls) { msg.className = 'xl-msg' + (cls ? ' ' + cls : ''); msg.innerHTML = t; }
     function fill(dir) { const [r0, r1, c0, c1] = rect(); if (dir === 'down' && r1 > r0) { for (let c = c0; c <= c1; c++) { const src = M.get(addr(r0, c)); for (let r = r0 + 1; r <= r1; r++) { const a = addr(r, c); if (!(a in given)) { M.set(a, typeof src === 'string' ? shiftFormula(src, r - r0, 0) : src); delete marks[a]; } } } }
@@ -385,17 +415,26 @@
       save(); paint();
     }
     // 事件
-    tbl.addEventListener('mousedown', e => { const td = e.target.closest('td'); if (!td) return; e.preventDefault(); if (editing) finishEdit(); const p = parseAddr(td.dataset.a); go(p.r, p.c, e.shiftKey); root.focus(); dragging = true; });
+    let pointing = null;
+    // 編輯公式時，游標停在 = ( , + - * / ^ : 後面，點儲存格就把位址插進公式（拖曳可選範圍），和 Excel 一樣
+    function canPoint() { if (!editing || input.value[0] !== '=') return false; const p = input.selectionStart; return /[=(,+\-*/^&<>:]\s*$/.test(input.value.slice(0, p)) || (pointing && p === pointing.end); }
+    function putRef(a, b) { const v = input.value, st = pointing.start, en = pointing.end, ref = a === b ? a : a + ':' + b;
+      input.value = v.slice(0, st) + ref + v.slice(en); pointing.end = st + ref.length; input.setSelectionRange(pointing.end, pointing.end); showRefs(); }
+    tbl.addEventListener('mousedown', e => { const td = e.target.closest('td'); if (!td) return; e.preventDefault();
+      if (canPoint()) { const p = input.selectionStart; if (!pointing || p !== pointing.end) pointing = { start: p, end: p }; pointing.from = td.dataset.a; putRef(td.dataset.a, td.dataset.a); pdrag = true; return; }
+      pointing = null; if (editing) finishEdit(); const p = parseAddr(td.dataset.a); go(p.r, p.c, e.shiftKey); root.focus({ preventScroll: true }); dragging = true; });
     let dragging = false;
-    tbl.addEventListener('mouseover', e => { if (!dragging) return; const td = e.target.closest('td'); if (!td) return; const p = parseAddr(td.dataset.a); if (!anchor) anchor = { ...sel }; sel = p; paint(); });
-    document.addEventListener('mouseup', () => { dragging = false; });
+    let pdrag = false;
+    tbl.addEventListener('mouseover', e => { if (pdrag) { const td = e.target.closest('td'); if (td && pointing) { const a = parseAddr(pointing.from), b = parseAddr(td.dataset.a); putRef(addr(Math.min(a.r, b.r), Math.min(a.c, b.c)), addr(Math.max(a.r, b.r), Math.max(a.c, b.c))); } return; } if (!dragging) return; const td = e.target.closest('td'); if (!td) return; const p = parseAddr(td.dataset.a); if (!anchor) anchor = { ...sel }; sel = p; paint(); });
+    document.addEventListener('mouseup', () => { dragging = false; pdrag = false; });
     tbl.addEventListener('dblclick', e => { const td = e.target.closest('td'); if (!td) return; startEdit(); });
     root.tabIndex = 0;
-    function startEdit(ch) { const A = addr(sel.r, sel.c); if (A in given) { say('這一格是題目給的資料。'); return; } editing = true; input.readOnly = false; if (ch !== undefined) input.value = ch; input.focus(); const n = input.value.length; input.setSelectionRange(n, n); }
-    function finishEdit(move) { if (!editing) return; editing = false; commit(addr(sel.r, sel.c), input.value); if (move === 'down') go(sel.r + 1, sel.c); else if (move === 'right') go(sel.r, sel.c + 1); else paint(); root.focus(); }
+    function startEdit(ch) { const A = addr(sel.r, sel.c); if (A in given) { say('這一格是題目給的資料。'); return; } editing = true; input.readOnly = false; if (ch !== undefined) input.value = ch; input.focus({ preventScroll: true }); const n = input.value.length; input.setSelectionRange(n, n); }
+    function finishEdit(move) { if (!editing) return; editing = false; pointing = null; commit(addr(sel.r, sel.c), input.value); if (move === 'down') go(sel.r + 1, sel.c); else if (move === 'right') go(sel.r, sel.c + 1); else paint(); root.focus({ preventScroll: true }); }
     input.addEventListener('focus', () => { const A = addr(sel.r, sel.c); if (!(A in given)) editing = true; });
-    input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); finishEdit('down'); } else if (e.key === 'Tab') { e.preventDefault(); finishEdit('right'); } else if (e.key === 'Escape') { editing = false; paint(); root.focus(); } });
-    input.addEventListener('blur', () => { if (editing) finishEdit(); });
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); finishEdit('down'); } else if (e.key === 'Tab') { e.preventDefault(); finishEdit('right'); } else if (e.key === 'Escape') { editing = false; paint(); root.focus({ preventScroll: true }); } });
+    input.addEventListener('blur', () => { pointing = null; if (editing) finishEdit(); else showRefs(); });
+    ['input', 'keyup', 'click', 'scroll', 'select'].forEach(ev => input.addEventListener(ev, () => { if (ev === 'input') pointing = null; showRefs(); }));
     root.addEventListener('keydown', e => {
       if (e.target === input) return;
       const k = e.key, mod = e.ctrlKey || e.metaKey;
@@ -424,13 +463,13 @@
       paint(); say(ok === tot ? `全部 ${tot} 格都正確。` : `${ok}／${tot} 格正確` + (empty ? `，還有 ${empty} 格沒填` : '') + '。紅框的格子再檢查一次，或選取那一格按「提示」。', ok === tot ? 'xl-good' : 'xl-warn');
     });
     btn('提示', '顯示目前這一格的提示', () => { const A = addr(sel.r, sel.c); if (!(A in targets)) { say('選取一個黃色格子再按「提示」。'); return; } const h = (def.hints || {})[A]; say(`<b>${A}</b>：` + (h ? h + '　' : '') + `參考公式 <code>${targets[A].replace(/</g, '&lt;')}</code>，結果應為 <b>${fmt(expect[A], fmts[A])}</b>。`); });
-    btn('顯示解答', '把所有黃色格子填入參考公式', () => { for (const a in targets) M.set(a, targets[a]); marks = {}; save(); paint(); say('已填入參考公式。按「顯示公式」可以看到每一格怎麼寫。'); });
+    btn('填入參考公式', '把所有黃色格子填入參考公式（等於看解答）', () => { for (const a in targets) M.set(a, targets[a]); marks = {}; save(); paint(); say('已填入參考公式。按「顯示公式」可以看到每一格怎麼寫。'); });
     btn('重設', '清除自己輸入的內容', () => { M.raw = {}; M.cache = {}; marks = {}; for (const k in given) M.set(k, given[k]); try { localStorage.removeItem(store); } catch (e) { } paint(); say('已清除。'); });
     // 目標搜尋（模擬 Excel：資料 → 模擬分析 → 目標搜尋）
     const gs = H('div', 'xl-gs'); gs.hidden = true;
     gs.innerHTML = '<b>目標搜尋</b><label>目標儲存格 <input data-k="t" size="5" placeholder="C18"></label><label>目標值 <input data-k="v" size="8" placeholder="100"></label><label>變數儲存格 <input data-k="x" size="5" placeholder="C4"></label><button type="button" data-k="go">執行</button><button type="button" data-k="no">關閉</button>';
     const gq = k => gs.querySelector(`[data-k="${k}"]`);
-    btn('目標搜尋', '改變某一格的數字，讓另一格等於目標值（Excel：資料 → 模擬分析 → 目標搜尋）', () => { gs.hidden = !gs.hidden; if (!gs.hidden) gq('t').focus(); });
+    btn('目標搜尋', '改變某一格的數字，讓另一格等於目標值（Excel：資料 → 模擬分析 → 目標搜尋）', () => { gs.hidden = !gs.hidden; if (!gs.hidden) gq('t').focus({ preventScroll: true }); });
     gq('no').onclick = () => { gs.hidden = true; };
     gq('go').onclick = () => {
       const T = gq('t').value.trim().toUpperCase().replace(/\$/g, ''), X = gq('x').value.trim().toUpperCase().replace(/\$/g, ''), goal = parseFloat(gq('v').value);

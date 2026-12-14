@@ -5,12 +5,12 @@
 <script>try{var t=localStorage.getItem('notes:theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="assets/style.css?v=ffd5af7f">
-<link rel="stylesheet" href="assets/ifrs.css?v=4b0d119d"><script>window.SHEETS={"ch03-32nd": {"id": "ch03-32nd", "title": "美債價格的 32 分之一報價", "rows": 7, "cols": 5, "cells": {"A1": "報價（整數-32分之幾）", "B1": "整數", "C1": "32 分之幾", "D1": "小數價格（自己算）", "E1": "DOLLARDE 換算", "A2": "99-26", "B2": 99, "C2": 26, "A3": "98-28", "B3": 98, "C3": 28, "A4": "97-22", "B4": 97, "C4": 22, "A5": "96-27", "B5": 96, "C5": 27, "A7": "1/32 點每 100 萬面額值多少錢"}, "targets": {"D2": "=B2+C2/32", "E2": "=DOLLARDE(B2+C2/100,32)", "D7": "=1/32/100*1000000", "D3": "=B3+C3/32", "D4": "=B4+C4/32", "D5": "=B5+C5/32", "E3": "=DOLLARDE(B3+C3/100,32)", "E4": "=DOLLARDE(B4+C4/100,32)", "E5": "=DOLLARDE(B5+C5/100,32)"}, "fmt": {"D2:E5": "0.00000", "D7": "#,##0.00"}, "style": {"A1:E1": "head"}, "widths": {"A": 120, "B": 80, "C": 100, "D": 140, "E": 160}, "hints": {"D2": "99-26 表示 99＋26/32＝99.8125。", "E2": "DOLLARDE(99.26,32)：把「小數點後面當成分子」換成小數。注意 99.26 要先組出來：整數＋分子/100。", "D7": "1/32 點＝每 100 面額 0.03125 元；100 萬面額就是 312.5 元。"}, "xlsx": "xlsx/ch03-32nd.xlsx"}, "ch03-coup": {"id": "ch03-coup", "title": "付息日、天數與應計利息：三張公債一次算", "rows": 20, "cols": 4, "cells": {"A1": "債券", "B1": "UST 5Y", "C1": "UST 2Y（新券）", "D1": "TGB 10Y（A15106）", "A2": "交割日 settlement", "B2": "=DATE(2026,10,2)", "C2": "=DATE(2026,10,7)", "D2": "=DATE(2026,10,2)", "A3": "到期日 maturity", "B3": "=DATE(2031,9,30)", "C3": "=DATE(2028,9,30)", "D3": "=DATE(2036,6,12)", "A4": "票面利率 c", "B4": 0.05, "C4": 0.0475, "D4": 0.0175, "A5": "每年付息次數 m", "B5": 2, "C5": 2, "D5": 1, "A6": "淨價（clean price，每 100 面額）", "B6": 99.94922, "C6": 99.9609375, "D6": 98.826404, "A8": "上次付息日 COUPPCD", "A9": "下次付息日 COUPNCD", "A10": "本期天數 E＝下次 − 上次付息日", "A11": "已過天數 A（COUPDAYBS）", "A12": "距下次付息天數 DSC＝下次付息日 − 交割日", "A13": "檢查：A＋DSC－E（應為 0）", "A14": "剩餘付息次數 N（COUPNUM）", "A15": "每期票息（每 100 面額）", "A16": "應計利息 AI", "A17": "全價（dirty／full price）", "A18": "距下次付息占一期的比例 DSC/E", "A19": "每 100 萬面額要付的金額"}, "targets": {"B8": "=COUPPCD(B$2,B$3,B$5,1)", "B9": "=COUPNCD(B$2,B$3,B$5,1)", "B10": "=B9-B8", "B11": "=COUPDAYBS(B$2,B$3,B$5,1)", "B12": "=B9-B$2", "B13": "=B11+B12-B10", "B14": "=COUPNUM(B$2,B$3,B$5,1)", "B15": "=100*B$4/B$5", "B16": "=B15*B11/B10", "B17": "=B6+B16", "B18": "=B12/B10", "B19": "=B17/100*1000000", "C8": "=COUPPCD(C$2,C$3,C$5,1)", "D8": "=COUPPCD(D$2,D$3,D$5,1)", "C9": "=COUPNCD(C$2,C$3,C$5,1)", "D9": "=COUPNCD(D$2,D$3,D$5,1)", "C10": "=C9-C8", "D10": "=D9-D8", "C11": "=COUPDAYBS(C$2,C$3,C$5,1)", "D11": "=COUPDAYBS(D$2,D$3,D$5,1)", "C12": "=C9-C$2", "D12": "=D9-D$2", "C13": "=C11+C12-C10", "D13": "=D11+D12-D10", "C14": "=COUPNUM(C$2,C$3,C$5,1)", "D14": "=COUPNUM(D$2,D$3,D$5,1)", "C15": "=100*C$4/C$5", "D15": "=100*D$4/D$5", "C16": "=C15*C11/C10", "D16": "=D15*D11/D10", "C17": "=C6+C16", "D17": "=D6+D16", "C18": "=C12/C10", "D18": "=D12/D10", "C19": "=C17/100*1000000", "D19": "=D17/100*1000000"}, "fmt": {"B2:D3": "yyyy/mm/dd", "B4:D4": "0.000%", "B6:D6": "0.000000", "B8:D9": "yyyy/mm/dd", "B10:D14": "0", "B15:D15": "0.0000", "B16:D17": "0.000000", "B18:D18": "0.000000", "B19:D19": "#,##0.00"}, "style": {"A1:D1": "head", "A16:A17": "bold"}, "widths": {"A": 270, "B": 120, "C": 120, "D": 120}, "hints": {"B8": "COUPPCD(交割日,到期日,每年付息次數,basis)。basis 填 1＝ACT/ACT（實際天數），美債、台債都用 1。B$2 鎖列，往右填滿會變成 C$2、D$2。", "B10": "本期天數＝下次付息日 − 上次付息日。不用 COUPDAYS：到期日在月底（9/30）時，Excel 的 COUPDAYS 可能少算一天（見 3.2 節的提醒）。", "B11": "COUPDAYBS：上次付息日到交割日幾天（days from beginning of period to settlement）。", "B12": "距下次付息＝下次付息日 − 交割日（B$2 鎖列）。", "B16": "應計利息＝每期票息 × 已過天數 ÷ 本期天數。等價寫法：每期票息 ×(1 − DSC/E)。", "B17": "全價＝淨價＋應計利息，這是交割時真正要付的錢。"}, "xlsx": "xlsx/ch03-coup.xlsx"}};</script><script defer src="assets/sheet.js?v=240b42da"></script><script defer src="assets/ifrs.js?v=49544fe9"></script>
+<link rel="stylesheet" href="assets/ifrs.css?v=5d05fe9b"><script>window.SHEETS={"ch03-32nd": {"id": "ch03-32nd", "title": "美債價格的 32 分之一報價", "rows": 7, "cols": 5, "cells": {"A1": "報價（整數-32分之幾）", "B1": "整數", "C1": "32 分之幾", "D1": "小數價格（自己算）", "E1": "DOLLARDE 換算", "A2": "99-26", "B2": 99, "C2": 26, "A3": "98-28", "B3": 98, "C3": 28, "A4": "97-22", "B4": 97, "C4": 22, "A5": "96-27", "B5": 96, "C5": 27, "A7": "1/32 點每 100 萬面額值多少錢"}, "targets": {"D2": "=B2+C2/32", "E2": "=DOLLARDE(B2+C2/100,32)", "D7": "=1/32/100*1000000", "D3": "=B3+C3/32", "D4": "=B4+C4/32", "D5": "=B5+C5/32", "E3": "=DOLLARDE(B3+C3/100,32)", "E4": "=DOLLARDE(B4+C4/100,32)", "E5": "=DOLLARDE(B5+C5/100,32)"}, "fmt": {"D2:E5": "0.00000", "D7": "#,##0.00"}, "style": {"A1:E1": "head"}, "widths": {"A": 120, "B": 80, "C": 100, "D": 140, "E": 160}, "hints": {"D2": "99-26 表示 99＋26/32＝99.8125。", "E2": "DOLLARDE(99.26,32)：把「小數點後面當成分子」換成小數。注意 99.26 要先組出來：整數＋分子/100。", "D7": "1/32 點＝每 100 面額 0.03125 元；100 萬面額就是 312.5 元。"}, "xlsx": "xlsx/ch03-32nd.xlsx"}, "ch03-app1": {"id": "ch03-app1", "title": "應用題 3-1　美債的交割金額", "rows": 20, "cols": 2, "cells": {"A1": "美債的交割金額", "A3": "題目給的資料", "A4": "交割日", "B4": "=DATE(2026,12,21)", "A5": "到期日", "B5": "=DATE(2036,11,15)", "A6": "票面利率", "B6": 0.04125, "A7": "報價整數部分", "B7": 99, "A8": "報價 32 分之幾（＋ 代表再加 0.5）", "B8": 16.5, "A9": "面額（美元）", "B9": 20000000, "A11": "要算的（黃色格子）", "A12": "(1) 淨價（小數）", "A13": "(2) 上次付息日", "A14": "(3) 下次付息日", "A15": "(4) 本期天數", "A16": "(5) 已過天數", "A17": "(6) 應計利息（每 100 面額）", "A18": "(7) 全價（每 100 面額）", "A19": "(8) 交割金額（美元）", "A20": "(9) 其中應計利息（美元）"}, "targets": {"B12": "=B7+B8/32", "B13": "=COUPPCD(B4,B5,2,1)", "B14": "=COUPNCD(B4,B5,2,1)", "B15": "=B14-B13", "B16": "=B4-B13", "B17": "=100*B6/2*B16/B15", "B18": "=B12+B17", "B19": "=B18/100*B9", "B20": "=B17/100*B9"}, "fmt": {"B4": "yyyy/mm/dd", "B5": "yyyy/mm/dd", "B6": "0.000%", "B8": "0.0", "B9": "#,##0", "B12": "0.000000", "B13": "yyyy/mm/dd", "B14": "yyyy/mm/dd", "B15": "0", "B16": "0", "B17": "0.000000", "B18": "0.000000", "B19": "#,##0.00", "B20": "#,##0.00"}, "style": {"A1": "bold", "A3:B3": "head", "A11:B11": "head"}, "widths": {"A": 360, "B": 150}, "hints": {"B12": "99-16+ ＝ 99 ＋ 16.5 ÷ 32 ＝ 99.515625。", "B13": "到期日 11/15，付息日是每年 5/15、11/15。", "B14": "", "B15": "2026/11/15 到 2027/5/15 共 181 天（美債 ACT/ACT，用實際天數）。", "B16": "11/15 到 12/21 共 36 天。也可以用 COUPDAYBS。", "B17": "半期票息 2.0625 × 已過天數 ÷ 本期天數。", "B18": "全價 ＝ 淨價 ＋ 應計利息。", "B19": "全價是每 100 面額的價格，所以要 ÷ 100 再乘面額。", "B20": "這部分是先墊給賣方的利息，下次付息日會整筆拿回來。"}, "intro": "灰色是題目給的資料；黃色格子要你自己寫公式，旁邊空白的格子可以當計算紙。", "xlsx": "xlsx/ch03-app1.xlsx"}, "ch03-app2": {"id": "ch03-app2", "title": "應用題 3-2　台灣公債：交割晚一週差多少利息", "rows": 19, "cols": 2, "cells": {"A1": "台灣公債：交割晚一週差多少利息", "A3": "題目給的資料", "A4": "交割日（本公司）", "B4": "=DATE(2026,10,2)", "A5": "交割日（另一家）", "B5": "=DATE(2026,10,9)", "A6": "到期日", "B6": "=DATE(2036,6,12)", "A7": "票面利率", "B7": 0.0175, "A8": "淨價", "B8": 98.8264, "A9": "面額（元）", "B9": 500000000, "A11": "要算的（黃色格子）", "A12": "(1) 本期天數", "A13": "(2) 已過天數（本公司）", "A14": "(3) 應計利息（每 100，本公司）", "A15": "(4) 交割金額（本公司，元）", "A16": "(5) 已過天數（另一家）", "A17": "(6) 應計利息（每 100，另一家）", "A18": "(7) 交割金額（另一家，元）", "A19": "(8) 晚一週多付的利息（元）"}, "targets": {"B12": "=COUPDAYS(B4,B6,1,1)", "B13": "=COUPDAYBS(B4,B6,1,1)", "B14": "=100*B7*B13/B12", "B15": "=(B8+B14)/100*B9", "B16": "=COUPDAYBS(B5,B6,1,1)", "B17": "=100*B7*B16/B12", "B18": "=(B8+B17)/100*B9", "B19": "=B18-B15"}, "fmt": {"B4": "yyyy/mm/dd", "B5": "yyyy/mm/dd", "B6": "yyyy/mm/dd", "B7": "0.00%", "B8": "0.0000", "B9": "#,##0", "B12": "0", "B13": "0", "B14": "0.000000", "B15": "#,##0", "B16": "0", "B17": "0.000000", "B18": "#,##0", "B19": "#,##0"}, "style": {"A1": "bold", "A3:B3": "head", "A11:B11": "head"}, "widths": {"A": 360, "B": 150}, "hints": {"B12": "一年付息一次，本期 2026/6/12～2027/6/12，共 365 天（6/12 不是月底，COUPDAYS 可以直接用）。", "B13": "6/12 到 10/2 共 112 天。", "B14": "台債一年付息，整年票息 1.75 × 已過天數 ÷ 本期天數。注意不是除以 2。", "B15": "（淨價 ＋ 應計利息）÷ 100 × 面額。", "B16": "多 7 天，共 119 天。", "B17": "", "B18": "淨價相同，只差在應計利息。", "B19": "也可以直接算 5 億 × 1.75% × 7 ÷ 365。"}, "intro": "灰色是題目給的資料；黃色格子要你自己寫公式，旁邊空白的格子可以當計算紙。", "xlsx": "xlsx/ch03-app2.xlsx"}, "ch03-coup": {"id": "ch03-coup", "title": "付息日、天數與應計利息：三張公債一次算", "rows": 20, "cols": 4, "cells": {"A1": "債券", "B1": "UST 5Y", "C1": "UST 2Y（新券）", "D1": "TGB 10Y（A15106）", "A2": "交割日 settlement", "B2": "=DATE(2026,10,2)", "C2": "=DATE(2026,10,7)", "D2": "=DATE(2026,10,2)", "A3": "到期日 maturity", "B3": "=DATE(2031,9,30)", "C3": "=DATE(2028,9,30)", "D3": "=DATE(2036,6,12)", "A4": "票面利率 c", "B4": 0.05, "C4": 0.0475, "D4": 0.0175, "A5": "每年付息次數 m", "B5": 2, "C5": 2, "D5": 1, "A6": "淨價（clean price，每 100 面額）", "B6": 99.94922, "C6": 99.9609375, "D6": 98.826404, "A8": "上次付息日 COUPPCD", "A9": "下次付息日 COUPNCD", "A10": "本期天數 E＝下次 − 上次付息日", "A11": "已過天數 A（COUPDAYBS）", "A12": "距下次付息天數 DSC＝下次付息日 − 交割日", "A13": "檢查：A＋DSC－E（應為 0）", "A14": "剩餘付息次數 N（COUPNUM）", "A15": "每期票息（每 100 面額）", "A16": "應計利息 AI", "A17": "全價（dirty／full price）", "A18": "距下次付息占一期的比例 DSC/E", "A19": "每 100 萬面額要付的金額"}, "targets": {"B8": "=COUPPCD(B$2,B$3,B$5,1)", "B9": "=COUPNCD(B$2,B$3,B$5,1)", "B10": "=B9-B8", "B11": "=COUPDAYBS(B$2,B$3,B$5,1)", "B12": "=B9-B$2", "B13": "=B11+B12-B10", "B14": "=COUPNUM(B$2,B$3,B$5,1)", "B15": "=100*B$4/B$5", "B16": "=B15*B11/B10", "B17": "=B6+B16", "B18": "=B12/B10", "B19": "=B17/100*1000000", "C8": "=COUPPCD(C$2,C$3,C$5,1)", "D8": "=COUPPCD(D$2,D$3,D$5,1)", "C9": "=COUPNCD(C$2,C$3,C$5,1)", "D9": "=COUPNCD(D$2,D$3,D$5,1)", "C10": "=C9-C8", "D10": "=D9-D8", "C11": "=COUPDAYBS(C$2,C$3,C$5,1)", "D11": "=COUPDAYBS(D$2,D$3,D$5,1)", "C12": "=C9-C$2", "D12": "=D9-D$2", "C13": "=C11+C12-C10", "D13": "=D11+D12-D10", "C14": "=COUPNUM(C$2,C$3,C$5,1)", "D14": "=COUPNUM(D$2,D$3,D$5,1)", "C15": "=100*C$4/C$5", "D15": "=100*D$4/D$5", "C16": "=C15*C11/C10", "D16": "=D15*D11/D10", "C17": "=C6+C16", "D17": "=D6+D16", "C18": "=C12/C10", "D18": "=D12/D10", "C19": "=C17/100*1000000", "D19": "=D17/100*1000000"}, "fmt": {"B2:D3": "yyyy/mm/dd", "B4:D4": "0.000%", "B6:D6": "0.000000", "B8:D9": "yyyy/mm/dd", "B10:D14": "0", "B15:D15": "0.0000", "B16:D17": "0.000000", "B18:D18": "0.000000", "B19:D19": "#,##0.00"}, "style": {"A1:D1": "head", "A16:A17": "bold"}, "widths": {"A": 270, "B": 120, "C": 120, "D": 120}, "hints": {"B8": "COUPPCD(交割日,到期日,每年付息次數,basis)。basis 填 1＝ACT/ACT（實際天數），美債、台債都用 1。B$2 鎖列，往右填滿會變成 C$2、D$2。", "B10": "本期天數＝下次付息日 − 上次付息日。不用 COUPDAYS：到期日在月底（9/30）時，Excel 的 COUPDAYS 可能少算一天（見 3.2 節的提醒）。", "B11": "COUPDAYBS：上次付息日到交割日幾天（days from beginning of period to settlement）。", "B12": "距下次付息＝下次付息日 − 交割日（B$2 鎖列）。", "B16": "應計利息＝每期票息 × 已過天數 ÷ 本期天數。等價寫法：每期票息 ×(1 − DSC/E)。", "B17": "全價＝淨價＋應計利息，這是交割時真正要付的錢。"}, "xlsx": "xlsx/ch03-coup.xlsx"}};</script><script defer src="assets/sheet.js?v=60b211e7"></script><script defer src="assets/ifrs.js?v=49544fe9"></script>
 </head><body data-page="ch03" data-mode="course" data-course="fixedincome" data-key="fixedincome">
 <a class="skip" href="#main">跳到主要內容</a>
 <header class="topbar"><a class="brand" href="index.html" aria-label="固定收益證券 Excel 上機實作｜課程筆記首頁"><span>固定收益證券 Excel 上機實作</span><span class="sub">｜課程筆記</span></a>
-<div class="pickers"><label for="unitSelect">選擇單元</label><select id="unitSelect" aria-label="選擇單元"><option value="index.html">首頁：課程介紹與使用說明</option><option value="exam.html">工具：測驗模式</option><option value="notes.html">工具：我的重點與筆記</option><option value="ch01.html">第 1 章　Excel 上機基本功</option><option value="ch02.html">第 2 章　貨幣時間價值與財務函數</option><option value="ch03.html" selected>第 3 章　付息日、應計利息、淨價與全價</option><option value="ch04.html">第 4 章　債券定價與到期殖利率</option><option value="ch05.html">第 5 章　公債標售與新券票面利率</option><option value="ch06.html">第 6 章　附買回（Repo）與養券 Carry</option><option value="ch07.html">第 7 章　債券報酬率拆解：本金、票息與利息再投資</option><option value="ch08.html">第 8 章　存續期間：Macaulay、Modified、Dollar Duration 與 DV01</option><option value="ch09.html">第 9 章　凸性與價格變動的估計</option><option value="ch10.html">第 10 章　殖利率曲線：折現因子、即期利率與遠期利率</option><option value="ch11.html">第 11 章　免疫策略與債券投資組合</option><option value="ch12.html">第 12 章　凸性加碼與殖利率曲線交易</option><option value="ch13.html">第 13 章　上機考總複習：函數速查與模擬題</option></select></div></header>
-<main class="wrap" id="main"><nav class="crumbs" aria-label="目前位置"><a href="index.html">首頁</a><span class="sep">›</span><span>課程筆記</span><span class="sep">›</span><span>第 3 章</span></nav><header class="ch-head"><p class=eyebrow>第 3 章</p><h1>付息日、應計利息、淨價與全價</h1><p class="ch-meta"><span>6 節</span><span>2 個 Excel 練習</span><span>4 題練習</span><span>閱讀約 9 分鐘</span></p><details class="ch-toc"><summary>本章目錄（6 節）</summary><ol><li><a href="#s3-1"><span>3.1</span>淨價、應計利息、全價</a></li><li><a href="#s3-2"><span>3.2</span>付息日函數（COUP 系列）</a></li><li><a href="#s3-3"><span>3.3</span>應計利息</a></li><li><a href="#s3-4"><span>3.4</span>新發行的債券與增額發行（reopen）</a></li><li><a href="#s3-5"><span>3.5</span>美債的 32 分之一報價</a></li><li><a href="#s3-6"><span>3.6</span>練習題</a></li></ol></details></header>
+<div class="pickers"><nav class="mode" aria-label="切換課程或測驗工具"><a href="ch01.html" data-mode="course" class=on>課程</a><a href="exam.html" data-mode="hw">測驗工具</a></nav><label for="unitSelect">選擇單元</label><select id="unitSelect" aria-label="選擇單元"><option value="index.html">首頁：課程介紹與使用說明</option><option value="ch01.html">第 1 章　Excel 上機基本功</option><option value="ch02.html">第 2 章　貨幣時間價值與財務函數</option><option value="ch03.html" selected>第 3 章　付息日、應計利息、淨價與全價</option><option value="ch04.html">第 4 章　債券定價與到期殖利率</option><option value="ch05.html">第 5 章　公債標售與新券票面利率</option><option value="ch06.html">第 6 章　附買回（Repo）與養券 Carry</option><option value="ch07.html">第 7 章　債券報酬率拆解：本金、票息與利息再投資</option><option value="ch08.html">第 8 章　存續期間：Macaulay、Modified、Dollar Duration 與 DV01</option><option value="ch09.html">第 9 章　凸性與價格變動的估計</option><option value="ch10.html">第 10 章　殖利率曲線：折現因子、即期利率與遠期利率</option><option value="ch11.html">第 11 章　免疫策略與債券投資組合</option><option value="ch12.html">第 12 章　凸性加碼與殖利率曲線交易</option><option value="ch13.html">第 13 章　上機考總複習：函數速查與模擬題</option></select></div></header>
+<main class="wrap" id="main"><nav class="crumbs" aria-label="目前位置"><a href="index.html">首頁</a><span class="sep">›</span><span>課程筆記</span><span class="sep">›</span><span>第 3 章</span></nav><header class="ch-head"><p class=eyebrow>第 3 章</p><h1>付息日、應計利息、淨價與全價</h1><p class="ch-meta"><span>7 節</span><span>2 個 Excel 練習</span><span>2 題應用題</span><span>閱讀約 17 分鐘</span></p><details class="ch-toc"><summary>本章目錄（7 節）</summary><ol><li><a href="#s3-1"><span>3.1</span>淨價、應計利息、全價</a></li><li><a href="#s3-2"><span>3.2</span>付息日函數（COUP 系列）</a></li><li><a href="#s3-3"><span>3.3</span>應計利息</a></li><li><a href="#s3-4"><span>3.4</span>新發行的債券與增額發行（reopen）</a></li><li><a href="#s3-5"><span>3.5</span>美債的 32 分之一報價</a></li><li><a href="#s3-6"><span>3.6</span>彭博畫面：DES 與 HP</a></li><li><a href="#s3-7"><span>3.7</span>應用題：從情境算到答案</a></li></ol></details></header>
 <p class="pdf-dl"><a href="pdf/第03章_付息日、應計利息、淨價與全價.pdf" download>下載本單元 PDF</a></p><div class="ch-intro"><p>債券在兩個付息日之間買賣時，賣方已經「持有」這張債券一段時間，這段時間的利息還沒領到，買方要先補給他，這就是<strong><span class="gl" tabindex="0" role="button" data-g="應計利息">應計利息</span>（accrued interest）</strong>。這一章先把付息日、天數、應計利息算對，因為後面的<span class="gl" tabindex="0" role="button" data-g="全價">全價</span>、<span class="gl" tabindex="0" role="button" data-g="到期殖利率">殖利率</span>、存續期間、<span class="gl" tabindex="0" role="button" data-g="附買回">Repo</span> 融資金額全部建立在這幾個數字上。</p></div><section class="sec" id="s3-1" data-label="3.1 淨價、應計利息、全價"><h2><span class="num">3.1</span>淨價、應計利息、全價</h2>
 <p>\[\text{全價（dirty／full price）}=\text{淨價（clean price）}+\text{應計利息（AI）}\]</p>
 <div class="table-wrap"><table>
@@ -142,55 +142,217 @@
 <div class="bh"><span class="tag">最簡單的算法</span><span class="bt">最簡單的換算</span></div>
 <p><code>=99+26/32</code>。分子分母寫清楚，不用記 DOLLARDE。</p>
 </div>
-<p class="plain">即：99-26＝99＋26/32；1/32 點＝0.03125。</p></section><section class="sec" id="s3-6" data-label="3.6 練習題"><h2><span class="num">3.6</span>練習題</h2>
-<article class="q" id="q3-1">
-<div class="q-meta">
-<h4><a href="#q3-1">練習 3-1</a></h4><span class="q-title">basis 忘了寫</span></div>
-<div class="q-text">
-<p><code>=COUPDAYS(DATE(2026,10,2),DATE(2036,6,12),1)</code> 回傳 360，可是 2026/6/12 到 2027/6/12 明明是 365 天。為什麼？</p>
-</div>
-<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
-<div class="sol" hidden="hidden">
-<p>最後一個引數 basis 省略時是 0（美國 30/360），一年當成 360 天。公債要用實際天數，寫成 <code>=COUPDAYS(DATE(2026,10,2),DATE(2036,6,12),1,1)</code> 才是 365。</p>
-</div>
-</article>
-<article class="q" id="q3-2">
-<div class="q-meta">
-<h4><a href="#q3-2">練習 3-2</a></h4><span class="q-title">應計利息的分母</span></div>
-<div class="q-text">
-<p>同學算美債應計利息寫成 <code>=100*5%/2*2/365</code>，錯在哪？</p>
-</div>
-<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
-<div class="sol" hidden="hidden">
-<p>半年付息的分母是<strong>這一期的實際天數</strong>（9/30 到 3/31 是 182 天），不是 365。正確：<code>=100*5%/2*2/182</code>＝0.027473。用 365 只有在一年付息一次（台債）且那一期剛好 365 天時才對。</p>
-</div>
-</article>
-<article class="q" id="q3-3">
-<div class="q-meta">
-<h4><a href="#q3-3">練習 3-3</a></h4><span class="q-title">為什麼報價用淨價</span></div>
-<div class="q-text">
-<p>如果報價用全價，持有一張債券、利率完全不變時，報價會怎麼變化？</p>
-</div>
-<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
-<div class="sol" hidden="hidden">
-<p>全價＝淨價＋應計利息，應計利息每天增加、付息日當天歸零，所以全價會一路慢慢上升、付息日突然掉下來（鋸齒狀），看起來像價格大跌，其實只是利息付掉了。報淨價才能直接看出利率變動造成的價格變化。</p>
-</div>
-</article>
-<article class="q" id="q3-4">
-<div class="q-meta">
-<h4><a href="#q3-4">練習 3-4</a></h4><span class="q-title">三個天數</span></div>
-<div class="q-text">
-<p>已知 COUPDAYS＝184、COUPDAYSNC＝131，COUPDAYBS 是多少？</p>
-</div>
-<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
-<div class="sol" hidden="hidden">
-<p>\(A=E-DSC=184-131=53\) 天（課堂作業 W5 的 10 年期美債：上次付息 2026/8/15、交割 10/7）。</p>
-</div>
-</article></section>
+<p class="plain">即：99-26＝99＋26/32；1/32 點＝0.03125。</p></section><section class="sec" id="s3-6" data-label="3.6 彭博畫面：DES 與 HP"><h2><span class="num">3.6</span>彭博畫面：DES 與 HP</h2>
+<p>作業裡的債券資料大多是從彭博（Bloomberg）終端機抄下來的。考試會直接給資料，但給法常常就是把這些畫面上的欄位列出來，所以要知道每個欄位對應 Excel 的哪一個引數。</p>
+<figure class="bbg" id="bbg-des-ust5y"><a href="assets/bbg/des-ust5y.png" target="_blank" rel="noopener" title="開新分頁看原尺寸"><img src="assets/bbg/des-ust5y.png" alt="DES（債券基本資料）：美國 5 年期公債 T 5 09/30/31（課堂作業 W11）" loading="lazy"></a><figcaption>DES（債券基本資料）：美國 5 年期公債 T 5 09/30/31（課堂作業 W11）</figcaption></figure>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>意思</th>
+<th>用在 Excel 哪裡</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name：US TREASURY N/B</td>
+<td>發行人：美國財政部</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Issue Date 09/30/2026</td>
+<td>發行日</td>
+<td>新券在第一期交割時，上次付息日就是這天（3.4 節）</td>
+</tr>
+<tr>
+<td>Interest Accrues 09/30/2026</td>
+<td>起息日：從這天開始累積應計利息</td>
+<td>應計利息的起點</td>
+</tr>
+<tr>
+<td>1st Coupon Date 03/31/2027</td>
+<td>第一次付息日</td>
+<td>交割日在第一期時的 <code>COUPNCD</code></td>
+</tr>
+<tr>
+<td>Maturity Date 09/30/2031</td>
+<td>到期日</td>
+<td><code>PRICE</code>、<code>YIELD</code>、COUP 系列的 maturity</td>
+</tr>
+<tr>
+<td>Workout Date</td>
+<td>算殖利率用的償還日；不能提前贖回的公債就是到期日</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>Coupon 5.000</td>
+<td>票面利率（單位 %）</td>
+<td>rate 引數寫 <code>5%</code> 或 <code>0.05</code></td>
+</tr>
+<tr>
+<td>Cpn Frequency S/A</td>
+<td>半年付息（Semi-Annual）</td>
+<td>frequency＝2（台債 Annual＝1）</td>
+</tr>
+<tr>
+<td>Day Count ACT/ACT</td>
+<td>實際天數／實際天數</td>
+<td>basis＝1</td>
+</tr>
+<tr>
+<td>Calc Type STREET CONVENTION</td>
+<td>殖利率的計算慣例（市場慣例）</td>
+<td>Excel <code>YIELD</code> 的算法就是這個，對應 YAS 的 Street Convention</td>
+</tr>
+<tr>
+<td>Issue Price 99.855714</td>
+<td>標售時的發行價格</td>
+<td>第 5 章：用<span class="gl" tabindex="0" role="button" data-g="最高得標殖利率">最高得標殖利率</span>算 <code>PRICE</code></td>
+</tr>
+<tr>
+<td>Amount Issued／Outstanding 80529 (MM)</td>
+<td>發行／流通在外金額，單位百萬美元</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Minimum Piece／Increment 100</td>
+<td>最小交易單位與級距</td>
+<td>—</td>
+</tr>
+<tr>
+<td>CUSIP、ISIN</td>
+<td>債券代碼</td>
+<td>作業 W4 表格的 CUSIP 欄</td>
+</tr>
+<tr>
+<td>SOMA Holdings %</td>
+<td>聯準會（SOMA 帳戶）持有的比例</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="bbg" id="bbg-des-tgb5y"><a href="assets/bbg/des-tgb5y.png" target="_blank" rel="noopener" title="開新分頁看原尺寸"><img src="assets/bbg/des-tgb5y.png" alt="DES：台灣 5 年期公債 TGB 1¾ 09/04/31（A15108，第七組作業）" loading="lazy"></a><figcaption>DES：台灣 5 年期公債 TGB 1¾ 09/04/31（A15108，第七組作業）</figcaption></figure>
+
+<p>台債的 DES 和美債一樣看，差別在這幾欄：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>意思</th>
+<th>用在 Excel 哪裡</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cpn Freq Annual</td>
+<td>一年付息一次</td>
+<td>frequency＝1；應計利息用整年票息 × 已過天數 ÷ 本期天數</td>
+</tr>
+<tr>
+<td>Series 1508</td>
+<td>期別，對應券號 A15108</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Iss Yield 1.820</td>
+<td>標售時決定的發行殖利率（%）</td>
+<td>第 5 章：發行價格＝<code>PRICE(發行日,到期日,票面,1.82%,100,1,1)</code></td>
+</tr>
+<tr>
+<td>Auction Date 09/01/2026</td>
+<td>標售日</td>
+<td>第 5 章</td>
+</tr>
+<tr>
+<td>Interest Accrual Date／1st Settle Date 09/04/2026</td>
+<td>起息日／第一次交割日（發行日）</td>
+<td>發行日交割沒有應計利息</td>
+</tr>
+<tr>
+<td>1st Coupon Date 09/04/2027</td>
+<td>第一次付息日</td>
+<td><code>COUPNCD</code></td>
+</tr>
+<tr>
+<td>WHEN ISS'D PERIOD 2026-06-24～2026-09-03</td>
+<td>發行前交易（when-issued）期間</td>
+<td>第 5 章</td>
+</tr>
+<tr>
+<td>Amt Issued／Outstanding 25,000,000.00 (M)</td>
+<td>發行金額，(M) 是千元：25,000,000 千元＝250 億元</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Min Piece／Increment 100,000</td>
+<td>最小交易單位 10 萬元</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Calc Type (1504) TAIWAN GOVT BONDS</td>
+<td>台灣公債的計算慣例</td>
+<td>Excel 用 <code>PRICE</code>／<code>YIELD</code> 的 frequency＝1、basis＝1 就一致</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="bbg" id="bbg-hp-ust2y"><a href="assets/bbg/hp-ust2y.png" target="_blank" rel="noopener" title="開新分頁看原尺寸"><img src="assets/bbg/hp-ust2y.png" alt="HP（歷史價格）：美國 2 年期公債 T 4¾ 09/30/28 的每日中價與買價（課堂作業 W5）" loading="lazy"></a><figcaption>HP（歷史價格）：美國 2 年期公債 T 4¾ 09/30/28 的每日中價與買價（課堂作業 W5）</figcaption></figure>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>意思</th>
+<th>用在 Excel 哪裡</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>範圍</td>
+<td>查詢期間</td>
+<td>—</td>
+</tr>
+<tr>
+<td>資料欄：中價／買價</td>
+<td>中價＝(買價＋賣價)÷2；買價是交易商願意買進的價格</td>
+<td>作業用交割日當天的中價當淨價，放進 <code>YIELD</code> 或目標搜尋</td>
+</tr>
+<tr>
+<td>週期：每日、貨幣：USD</td>
+<td>每天一筆、美元</td>
+<td>—</td>
+</tr>
+<tr>
+<td>來源 BGN</td>
+<td>Bloomberg Generic：彭博綜合各家交易商報價</td>
+<td>—</td>
+</tr>
+<tr>
+<td>高／低／平均／淨變動</td>
+<td>期間內的最高、最低、平均價格與漲跌</td>
+<td>—</td>
+</tr>
+<tr>
+<td>價格 99-29⅝</td>
+<td>99 ＋ 29.625／32（32 分之一報價，後面的 ⅝ 是 32 分之一再細分）</td>
+<td><code>=99+29.625/32</code></td>
+</tr>
+<tr>
+<td>價格 99-23+</td>
+<td>「+」是再加半個 32 分之一</td>
+<td><code>=99+23.5/32</code></td>
+</tr>
+</tbody>
+</table></div>
+<p class="plain">即：DES 給 Excel 的引數（日期、票面、付息次數、basis），HP 給價格；32 分之一報價先換成小數再用。</p></section><section class="sec" id="s3-7" data-label="3.7 應用題：從情境算到答案"><h2><span class="num">3.7</span>應用題：從情境算到答案</h2>
+<p>上機考會給一段情境和資料，要你從空白工作表算出答案。每一題先讀情境，再在下面的工作表寫公式；做完按「檢查答案」，卡住時選一個黃色格子按「提示」，最後按「顯示解答」看每一格怎麼寫、數字從哪來。每一題都可以「下載 xlsx」在 Excel 裡做一次。</p>
+<article class="q app" id="app-ch03-app1"><div class="q-meta"><h4><a href="#app-ch03-app1">應用題 3-1</a></h4><span class="q-title">美債的交割金額</span></div><div class="q-text app-story"><p>2026/12/21 交割，你買進美國 10 年期公債 4⅛% 11/15/2036（半年付息），面額 2,000 萬美元。交易員的報價是 <strong>99-16+</strong>，也就是 99 又 16.5/32。後台要你算出這筆交易實際要付給對方多少美元（全價 × 面額）。</p><p class="app-ask-h">請在下面的工作表算出（灰色是題目給的資料，黃色格子要自己寫公式）：</p><ol class="app-ask"><li>(1) 淨價（小數）</li><li>(2) 上次付息日</li><li>(3) 下次付息日</li><li>(4) 本期天數</li><li>(5) 已過天數</li><li>(6) 應計利息（每 100 面額）</li><li>(7) 全價（每 100 面額）</li><li>(8) 交割金額（美元）</li><li>(9) 其中應計利息（美元）</li></ol></div><div class="xl-block app-sheet" id="xl-ch03-app1"><div class="xl-head">Excel 工作表<small>（ch03-app1）</small></div><div class="xl" data-sheet="ch03-app1"></div></div><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><p class="as-h">詳解（每一格怎麼寫、數字從哪來）</p><ol class="app-sol"><li><span class="as-q">(1) 淨價（小數）</span><span class="as-f"><code>B12</code> 輸入 <code>=B7+B8/32</code> → <b>99.515625</b></span><span class="as-w">99-16+ ＝ 99 ＋ 16.5 ÷ 32 ＝ 99.515625。</span></li><li><span class="as-q">(2) 上次付息日</span><span class="as-f"><code>B13</code> 輸入 <code>=COUPPCD(B4,B5,2,1)</code> → <b>2026/11/15</b></span><span class="as-w">到期日 11/15，付息日是每年 5/15、11/15。</span></li><li><span class="as-q">(3) 下次付息日</span><span class="as-f"><code>B14</code> 輸入 <code>=COUPNCD(B4,B5,2,1)</code> → <b>2027/05/15</b></span></li><li><span class="as-q">(4) 本期天數</span><span class="as-f"><code>B15</code> 輸入 <code>=B14-B13</code> → <b>181</b></span><span class="as-w">2026/11/15 到 2027/5/15 共 181 天（美債 ACT/ACT，用實際天數）。</span></li><li><span class="as-q">(5) 已過天數</span><span class="as-f"><code>B16</code> 輸入 <code>=B4-B13</code> → <b>36</b></span><span class="as-w">11/15 到 12/21 共 36 天。也可以用 COUPDAYBS。</span></li><li><span class="as-q">(6) 應計利息（每 100 面額）</span><span class="as-f"><code>B17</code> 輸入 <code>=100*B6/2*B16/B15</code> → <b>0.410221</b></span><span class="as-w">半期票息 2.0625 × 已過天數 ÷ 本期天數。</span></li><li><span class="as-q">(7) 全價（每 100 面額）</span><span class="as-f"><code>B18</code> 輸入 <code>=B12+B17</code> → <b>99.925846</b></span><span class="as-w">全價 ＝ 淨價 ＋ 應計利息。</span></li><li><span class="as-q">(8) 交割金額（美元）</span><span class="as-f"><code>B19</code> 輸入 <code>=B18/100*B9</code> → <b>19,985,169.20</b></span><span class="as-w">全價是每 100 面額的價格，所以要 ÷ 100 再乘面額。</span></li><li><span class="as-q">(9) 其中應計利息（美元）</span><span class="as-f"><code>B20</code> 輸入 <code>=B17/100*B9</code> → <b>82,044.20</b></span><span class="as-w">這部分是先墊給賣方的利息，下次付息日會整筆拿回來。</span></li></ol></div></article>
+
+<article class="q app" id="app-ch03-app2"><div class="q-meta"><h4><a href="#app-ch03-app2">應用題 3-2</a></h4><span class="q-title">台灣公債：交割晚一週差多少利息</span></div><div class="q-text app-story"><p>壽險公司 2026/10/2 交割買進台灣 10 年期公債 A15106（票面 1.75%、每年 6/12 付息一次、2036/6/12 到期），淨價 98.8264，面額 5 億元。同一天另一家公司買同一檔券，但約定 2026/10/9 交割（晚一週）。請算出兩筆交易的應計利息與交割金額，說明晚一週交割要多付多少利息給賣方。</p><p class="app-ask-h">請在下面的工作表算出（灰色是題目給的資料，黃色格子要自己寫公式）：</p><ol class="app-ask"><li>(1) 本期天數</li><li>(2) 已過天數（本公司）</li><li>(3) 應計利息（每 100，本公司）</li><li>(4) 交割金額（本公司，元）</li><li>(5) 已過天數（另一家）</li><li>(6) 應計利息（每 100，另一家）</li><li>(7) 交割金額（另一家，元）</li><li>(8) 晚一週多付的利息（元）</li></ol></div><div class="xl-block app-sheet" id="xl-ch03-app2"><div class="xl-head">Excel 工作表<small>（ch03-app2）</small></div><div class="xl" data-sheet="ch03-app2"></div></div><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><p class="as-h">詳解（每一格怎麼寫、數字從哪來）</p><ol class="app-sol"><li><span class="as-q">(1) 本期天數</span><span class="as-f"><code>B12</code> 輸入 <code>=COUPDAYS(B4,B6,1,1)</code> → <b>365</b></span><span class="as-w">一年付息一次，本期 2026/6/12～2027/6/12，共 365 天（6/12 不是月底，COUPDAYS 可以直接用）。</span></li><li><span class="as-q">(2) 已過天數（本公司）</span><span class="as-f"><code>B13</code> 輸入 <code>=COUPDAYBS(B4,B6,1,1)</code> → <b>112</b></span><span class="as-w">6/12 到 10/2 共 112 天。</span></li><li><span class="as-q">(3) 應計利息（每 100，本公司）</span><span class="as-f"><code>B14</code> 輸入 <code>=100*B7*B13/B12</code> → <b>0.536986</b></span><span class="as-w">台債一年付息，整年票息 1.75 × 已過天數 ÷ 本期天數。注意不是除以 2。</span></li><li><span class="as-q">(4) 交割金額（本公司，元）</span><span class="as-f"><code>B15</code> 輸入 <code>=(B8+B14)/100*B9</code> → <b>496,816,932</b></span><span class="as-w">（淨價 ＋ 應計利息）÷ 100 × 面額。</span></li><li><span class="as-q">(5) 已過天數（另一家）</span><span class="as-f"><code>B16</code> 輸入 <code>=COUPDAYBS(B5,B6,1,1)</code> → <b>119</b></span><span class="as-w">多 7 天，共 119 天。</span></li><li><span class="as-q">(6) 應計利息（每 100，另一家）</span><span class="as-f"><code>B17</code> 輸入 <code>=100*B7*B16/B12</code> → <b>0.570548</b></span></li><li><span class="as-q">(7) 交割金額（另一家，元）</span><span class="as-f"><code>B18</code> 輸入 <code>=(B8+B17)/100*B9</code> → <b>496,984,740</b></span><span class="as-w">淨價相同，只差在應計利息。</span></li><li><span class="as-q">(8) 晚一週多付的利息（元）</span><span class="as-f"><code>B19</code> 輸入 <code>=B18-B15</code> → <b>167,808</b></span><span class="as-w">也可以直接算 5 億 × 1.75% × 7 ÷ 365。</span></li></ol></div></article></section>
 <nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="ch02.html"><small>← 上一章</small>第 2 章　貨幣時間價值與財務函數</a><a class="next" href="ch04.html"><small>下一章 →</small>第 4 章　債券定價與到期殖利率</a></nav></main>
 <footer class="site-foot"><span>固定收益證券 Excel 上機實作｜課程筆記</span></footer>
 <script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
-<script src="assets/search.js?v=ca4cd93e"></script>
+<script src="assets/search.js?v=dbeb4bb6"></script>
 <script src="assets/glossary.js?v=2e00f5a5"></script>
 <script src="assets/site.js?v=484e1572"></script>
 </body></html>
