@@ -1,4 +1,4 @@
-/* 固定收益 Excel 上機：上機模擬考（exam.html）
+/* 固定收益 Excel 上機：應用題測驗（exam.html）
    從應用題與模擬題隨機抽題、可計時；作答時隱藏「提示」與「填入參考公式」，交卷後逐格對答案並顯示詳解。
    成績只存在這台裝置（localStorage）。 */
 (function () {
@@ -14,14 +14,14 @@
   function setup() {
     clearInterval(timer);
     const chs = [...new Set(BANK.map(q => q.ch))].sort((a, b) => a - b), hist = J(KEY, []);
-    app.innerHTML = '<section class="sec exam-setup"><h2>出一份上機模擬考</h2>' +
+    app.innerHTML = '<section class="sec exam-setup"><h2>出一份應用題測驗</h2>' +
       '<div class="ex-row"><div class="ex-label">章節</div><div class="ex-chips" id="mkCh">' +
       chs.map(c => `<label class="chip"><input type="checkbox" value="${c}" checked><span>${chName(c)}<small>${BANK.filter(q => q.ch === c).length} 題</small></span></label>`).join('') +
       '</div><div class="ex-mini"><button type="button" data-a="all">全選</button><button type="button" data-a="none">全不選</button></div></div>' +
       '<div class="ex-row"><div class="ex-label">題數</div><div class="ex-chips">' + [1, 2, 3, 4].map((n, i) => `<label class="chip"><input type="radio" name="mkN" value="${n}"${i === 1 ? ' checked' : ''}><span>${n} 題</span></label>`).join('') + '</div></div>' +
       '<div class="ex-row"><div class="ex-label">時間</div><div class="ex-chips">' + [[0, '不計時'], [30, '30 分鐘'], [60, '60 分鐘'], [90, '90 分鐘']].map(([m, t], i) => `<label class="chip"><input type="radio" name="mkT" value="${m}"${i === 2 ? ' checked' : ''}><span>${t}</span></label>`).join('') + '</div></div>' +
       '<p class="ex-avail" id="mkAvail"></p><button type="button" class="ex-start" id="mkStart">開始</button></section>' +
-      (hist.length ? '<section class="sec"><h2>最近的模擬考</h2><table class="ex-hist"><thead><tr><th>時間</th><th>題目</th><th>答對格數</th></tr></thead><tbody>' +
+      (hist.length ? '<section class="sec"><h2>最近的測驗</h2><table class="ex-hist"><thead><tr><th>時間</th><th>題目</th><th>答對格數</th></tr></thead><tbody>' +
         hist.slice(0, 10).map(h => `<tr><td>${esc(h.t)}</td><td>${esc(h.r)}</td><td>${h.s} / ${h.n}（${Math.round(h.s / Math.max(1, h.n) * 100)}%）</td></tr>`).join('') + '</tbody></table></section>' : '') +
       '<section class="sec"><h2>題庫</h2><div class="table-wrap"><table><thead><tr><th>章</th><th>題目</th></tr></thead><tbody>' +
       BANK.map(q => `<tr><td>${chName(q.ch)}</td><td>${q.ch === 13 ? `<a href="ch13.html#xl-${q.k}">` : `<a href="ch${String(q.ch).padStart(2, '0')}.html#app-${q.k}">`}${esc(q.name)}　${esc(q.title)}</a></td></tr>`).join('') + '</tbody></table></div></section>';
